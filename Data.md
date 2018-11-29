@@ -1,0 +1,1 @@
+A Data API response (and the `d` link in a Textile DAG object) contains the actual _milled_ data. It is encrypted by default (except when `"plaintext" = true`), and could be an image, JSON object, or any raw 'blob' of data.
