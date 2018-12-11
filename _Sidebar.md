@@ -17,4 +17,4 @@
 * Clients
   * Command-line client + daemon
   * React Native client
-* Glossary
+* [Glossary](https://github.com/textileio/textile-go/wiki/Glossary)
