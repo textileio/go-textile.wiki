@@ -46,6 +46,13 @@ Account recovery is handled by a network of federated Textile nodes called cafes
 
 Read more about threads, blocks, file schemas, sharing, cafes, and more -->
 
+## Major to-dos for version 1
+- [ ] Finish account recovery mechanism
+
+## Filecoin
+
+Textile has big hopes for [Filecoin](https://filecoin.io/). We’ll be working hard to integrate the Filecoin node into Textile’s cafe mode as part of a more robust and flexible backup service.
+
 - Account Wallet
   - Mnemonic handling
   - Using different accounts
