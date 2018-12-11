@@ -23,7 +23,7 @@
 
 ## How does it work?
 
-The following is a brief overview of some of the core concepts in Textile. For more detail, refer to the.
+The following is a brief overview of some of the core concepts in Textile. For more detail, refer to the sidebar sections.
 
 At the core of Textile is the user account wallet, which is backed by a mnemonic phrase for recovery. Each wallet can create any number of accounts, which are used to enter the network and sync your data between devices/apps.
 
@@ -42,9 +42,9 @@ The following shows some threads within a (hypothetical) wallet’s first accoun
     ...           Cat Videos (public): JOIN(p1,(ap1,ap2))<---FILES(p1)<---MESSAGE(ap1)...
                   Team Chat (open): JOIN(p2,p3,(ap1,ap2)<---MESSAGE(p3)<---MESSAGE(p2)...
 
-`Account0` has a private thread for photos (perhaps a camera roll), some public (shared) videos, and an open team chat thread (read more about thread types in the wiki). Account devices/apps are synced with an internal private thread (in this case, account peers `ap1` and `ap2`).
+`Account0` has a private[add wiki link] thread for photos (perhaps a camera roll), some public[add wiki link] (shared) videos, and an open[add wiki link] team chat thread. Account devices/apps are synced with an internal private thread (in this case, account peers `ap1` and `ap2`).
 
-Account recovery is handled by a network of federated Textile nodes called cafes, which offer backup and offline inbox-ing services to other peers.
+Account recovery is handled by a network of federated Textile nodes called Cafes[add wiki link], which offer backup and offline inbox-ing services to other peers. Re
 
 Read more about threads, blocks, file schemas, sharing, cafes, and more -->
 
@@ -54,50 +54,3 @@ Read more about threads, blocks, file schemas, sharing, cafes, and more -->
 ## Filecoin
 
 Textile has big hopes for [Filecoin](https://filecoin.io/). We’ll be working hard to integrate the Filecoin node into Textile’s cafe mode as part of a more robust and flexible backup service.
-
-- Account Wallet
-  - Mnemonic handling
-  - Using different accounts
-  - Recovery
-- Threads
-  - How do they work?
-  - Thread types
-  - Block / update types
-- Files and Schemas
-- Messages
-- Cafes
-  - Backup
-  - Inbox-ing
-- Config
-- Clients
-  - Command-line client + daemon
-    - Quick-start
-  - React Native client
-    - Quick-start
-
-
-
-- Definitions (alphabetical)
-  - Wallet
-  - Account
-    - Address
-    - Seed
-  - Node
-  - Peer
-  - Profile
-    - Username
-    - Avatar
-    - Inboxes
-  - Contacts
-  - Notifications
-  - Cafe
-    - Sessions
-  - Thread
-    - <each thread type>
-  - Block
-    - <each block type>
-  - Files
-  - Schemas
-    - Build-in
-  - Mills
-  - Messages
