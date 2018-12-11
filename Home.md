@@ -2,7 +2,9 @@
 
 [Textile](https://www.textile.io) provides encrypted, recoverable, schema-based, and cross-application data storage built on [IPFS](https://github.com/ipfs) and [libp2p](https://github.com/libp2p). We like to think of it as a decentralized data wallet with built-in protocols for sharing and recovery, or more simply, **a decentralized iCloud with open developer APIs**.
 
-#### With Textile you can:
+## What can you do with it?
+
+#### Users can:
 
 - Securely store your photos, videos, documents, or any other type of file
 - Share and chat with friends and family
@@ -21,13 +23,13 @@
 
 ## How does it work?
 
-The following is a brief overview of some of the core concepts in Textile. For more detail, refer to the wiki.
+The following is a brief overview of some of the core concepts in Textile. For more detail, refer to the.
 
 At the core of Textile is the user account wallet, which is backed by a mnemonic phrase for recovery. Each wallet can create any number of accounts, which are used to enter the network and sync your data between devices/apps.
 
 At a high level, a user account is a collection of operation-based [CRDTs](https://en.wikipedia.org/wiki/Conflict-free_replicated_data_type) called threads. Threads are updated with messages called blocks. These blocks are hash-linked together, forming a traversable tree. Practically speaking, a thread represents a set of files and/or messages potentially shared between users.
 
-You can create threads that only accept certain type of files (photos, videos, etc.) This is achieved by building or using a built-in file schema. Schemas provide a really power way to structure, encode, and encrypt your data.
+You can create threads that only accept certain types of files (photos, videos, etc.) This is achieved by building or using a built-in file schema. Schemas provide a really powerful way to structure, encode, and encrypt your data.
 
 The following shows some threads within a (hypothetical) wallet’s first account.
 
