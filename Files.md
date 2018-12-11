@@ -1,9 +1,11 @@
 A `File` has two components:
 
 * A local index
+
 To-do.
 
 * The actual data
+
 To-do.
 
 #### Model
