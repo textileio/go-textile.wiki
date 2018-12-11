@@ -1,4 +1,12 @@
-A `File` API response (and the `f` link in a Textile DAG object) describes a _milled_ file. It contains the following key value pairs:
+A `File` has two components:
+
+* A local index
+To-do.
+
+* The actual data
+To-do.
+
+#### Model
 
 | Key  | Type | Desc |
 | ---- | ---- | ---- |
