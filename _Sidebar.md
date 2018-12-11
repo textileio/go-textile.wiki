@@ -1,3 +1,8 @@
+* [What is Textile?](https://github.com/textileio/textile-go/wiki#what-is-textile)
+* What can you do with it?
+* [How does it work?](https://github.com/textileio/textile-go/wiki#how-does-it-work)
+* Roadmap
+* Filecoin
 * The Account Wallet
   * Mnemonic handling
   * Accessing more accounts
@@ -6,7 +11,7 @@
   * Thread Types
 * Blocks
   * Block Types
-* Files
+* [Files](https://github.com/textileio/textile-go/wiki/Files)
 * [Schemas](https://github.com/textileio/textile-go/wiki/Schemas)
 * Mills
 * Messages
