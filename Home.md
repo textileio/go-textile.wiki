@@ -48,7 +48,8 @@ Account recovery is handled by a network of federated Textile nodes called Cafes
 
 Read more about threads, blocks, file schemas, sharing, cafes, and more -->
 
-## Major to-dos for version 1
+## Roadmap
+To-do.
 - [ ] Finish account recovery mechanism
 
 ## Filecoin
