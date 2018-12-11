@@ -7,7 +7,7 @@
 * Blocks
   * Block Types
 * Files
-* Schemas
+* [Schemas](https://github.com/textileio/textile-go/wiki/Schemas)
 * Mills
 * Messages
 * Cafes
