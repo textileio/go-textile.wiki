@@ -17,13 +17,13 @@ Stores public account information. These values are populated upon repository in
 
 # `Addresses`
 
-Stores the (string) bind addresses for the node.
+Stores the bind addresses for the various node HTTP APIs.
 
 * `API` is the address of the local node REST API (RPC).
 * `CafeAPI` is the address of the cafe REST API.
 * `Gateway` is the address to listen on for the IPFS HTTP gateway.
 
-The `API` address is the address that the daemon will serve the HTTP API from. This API is used to control the daemon through the command line (or via curl or some other client). Unlike the Gateway address, you should ensure that the `API` address is _not_ dialable from outside of your machine, or potentially malicious parties may be able to send commands to your Textile daemon. Having said that, see the `API` config entry for details on further controlling the API HTTP server.
+The `API` address is the address that the daemon will serve the HTTP API from. This API is used to control the daemon through the command line (or via curl or some other client). Unlike the Gateway address, you should ensure that the `API` address is _not_ dialable from outside of your machine, or potentially malicious parties may be able to send commands to your Textile daemon. Having said that, see the [`API`] config entry for details on further controlling the API HTTP server.
 
 The `CafeAPI` address is the address that the Textile peer will serve the cafe REST API. This API is used to enable other peers on the network to request pinning, backup, and inbox services. Normally, a only a designated *cafe* peer would enable this API, though any peer may operate as a cafe if they want. See <Cafe Wiki Page> for details.
 
@@ -111,15 +111,20 @@ A node can have a default thread ID that is used when a thread ID is not supplie
 
 # `Cafe`
 
-Stores settings controlling whether a node is running in *cafe* mode, and how it should be access by clients.
+Stores settings controlling whether a node is running in *cafe* mode, and how it should be accessed by clients.
 
 * `Host` is a JSON object where...
-    * `Open` is a boolean controling whether other peers can register with this node for cafe services
-    * TODO
+    * `Open` is a boolean controlling whether other peers can register with this node for cafe services.
+    * `PublicIP` is a string specifying the public IP address for the Cafe.
+* `Client` is a JSON object where...
+    * `Mobile` is a JSON object where...
+        * `P2PWireLimit` is an integer cutoff/limit for determining how a message will be transmitted to peers.
 
-The `Cafe` config entry is broken up into two sections, one for control how a cafe `Host` behaves, or one for controlling how a `Client` interacts with a host peer.
+The `Cafe` config entry is broken up into two sections, one for control how a cafe `Host` behaves, and one for controlling how a `Client` interacts with a host peer. Currently, only a `Mobile` client entry is  used. Cafes can be controlled to some degree via the Textile `cafes` subcommand (see `textile cafes --help` for details). See also the [Cafes]() wiki page.
 
+For the `Host` config entries, `Open` is used to control if a Textile node is running in *cafe mode* or not. If not, then the `Addresses.CafeAPI` settings are not used, and the node will only operate as a *potential* client node. If a node *is* running in *cafe mode*, then the `PublicIP` config entry can be used to specify the public IP address of a cafe node in instances where IPFS' NAT traversal is unable to discover the public IP. This may, for example, happen when running a cafe on an Amazon EC2 instance or similar.
 
+Clients normally register with one or more cafes. The `Client` will then remote pin/upload files/messages to a _single_ cafe address provided by a cafe session object. Messages with size less than `P2PWireLimit` will be handled by the p2p cafe service, whereas messages with size greater than `P2PWireLimit` will be handled by the mobile OS's background upload service and the cafe's HTTP API. Clients can register with a cafe (see `textile cafes register --help`), and check cafe messages (see `textile cafes messages --help`) via the command line using the `cafes` subcommands.
 
 **Default**:
 
@@ -139,7 +144,10 @@ The `Cafe` config entry is broken up into two sections, one for control how a ca
 
 # Additional Settings
 
-* `IsMobile` is a boolean indicating whether this node should operate as a mobile peer.
-* `IsServer` is a boolean indicating whether this node should operate as a server peer.
+Stores settings specific to *how* a local node is set up; for example, for running on a mobile device, or as a server with a public IP address. 
 
+* `IsMobile` is a boolean indicating whether the local node is setup for mobile.
+* `IsServer` is a boolean indicating whether the local node is setup as a server with a public IP.
+
+These settings are only modified when initializing a new nod. For example, when accessing Textile on a mobile device, the `IsMobile` config entry will automatically be set to `true`. Conversely, when initializing a desktop or server node, the `--server` flag may be specified, which will set `IsServer` to true, *and* apply the IPFS *server profile* to the underlying IPFS node. See `textile init --help` and [this blog post](https://medium.com/textileio/tutorial-setting-up-an-ipfs-peer-part-iii-f5f43506874c) for details.
 ```
