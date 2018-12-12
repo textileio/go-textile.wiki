@@ -7,23 +7,23 @@
 * [How does it work?](https://github.com/textileio/textile-go/wiki#how-does-it-work)
 * [Roadmap](https://github.com/textileio/textile-go/wiki#roadmap)
 * [Filecoin](https://github.com/textileio/textile-go/wiki#filecoin)
-* The Account Wallet
+* [[Account Wallet|Wallet]]
   * Mnemonic handling
   * Accessing more accounts
   * Recovery
-* Threads
+* [[Threads|Threads]]
   * Thread Types
-* Blocks
+* [[Blocks|Blocks]]
   * Block Types
 * [[Files|Files]]
 * [[Schemas|Schemas]]
-* Mills
-* Messages
-* Cafes
+* [[Mills|Mills]]
+* [[Messages|Messages]]
+* [[Cafes|Cafes]]
   * Adding a Cafe
   * Removing a Cafe
 * [[Config File|Config-File]]
-* Clients
+* [[Clients|Clients]]
   * Command-line client + daemon
   * React Native client
 * [[Glossary|Glossary]]
