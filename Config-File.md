@@ -150,4 +150,10 @@ Stores settings specific to *how* a local node is set up; for example, for runni
 * `IsServer` is a boolean indicating whether the local node is setup as a server with a public IP.
 
 These settings are only modified when initializing a new nod. For example, when accessing Textile on a mobile device, the `IsMobile` config entry will automatically be set to `true`. Conversely, when initializing a desktop or server node, the `--server` flag may be specified, which will set `IsServer` to true, *and* apply the IPFS *server profile* to the underlying IPFS node. See `textile init --help` and [this blog post](https://medium.com/textileio/tutorial-setting-up-an-ipfs-peer-part-iii-f5f43506874c) for details.
+
+**Default**:
+
+```
+"IsMobile": false,
+"IsServer": false
 ```
