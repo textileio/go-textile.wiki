@@ -19,7 +19,7 @@
 
 - Skip user management, authentication, data storage, and messaging by integrating one of the Textile SDKs
 - Request read and write access to your users’ files and messages
-- Design new file and JSON schemas for your users' data
+- Design new schemas for your users' data
 
 ## How does it work?
 
