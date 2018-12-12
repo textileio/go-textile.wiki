@@ -15,15 +15,15 @@
   * Thread Types
 * Blocks
   * Block Types
-* [Files](https://github.com/textileio/textile-go/wiki/Files)
-* [Schemas](https://github.com/textileio/textile-go/wiki/Schemas)
+* [[Files|Files]]
+* [[Schemas|Schemas]]
 * Mills
 * Messages
 * Cafes
   * Adding a Cafe
   * Removing a Cafe
-* The Config File
+* [[Config File|Confg-File]]
 * Clients
   * Command-line client + daemon
   * React Native client
-* [Glossary](https://github.com/textileio/textile-go/wiki/Glossary)
+* [[Glossary|Glossary]]
