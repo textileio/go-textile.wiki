@@ -22,7 +22,7 @@
 * Cafes
   * Adding a Cafe
   * Removing a Cafe
-* [[Config File|Confg-File]]
+* [[Config File|Config-File]]
 * Clients
   * Command-line client + daemon
   * React Native client
