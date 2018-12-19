@@ -8,6 +8,7 @@
 * [Roadmap](https://github.com/textileio/textile-go/wiki#roadmap)
 * Getting Started
   * [[Quick Start|Quick-Start]]
+  * [[Run Cafe|Run-Cafe]]
 * Concepts
   * [Filecoin](https://github.com/textileio/textile-go/wiki#filecoin)
   * [[Account Wallet|Wallet]]
