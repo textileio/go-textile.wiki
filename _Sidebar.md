@@ -6,6 +6,8 @@
 * [What can you do with it?](https://github.com/textileio/textile-go/wiki#what-can-you-do-with-it)
 * [How does it work?](https://github.com/textileio/textile-go/wiki#how-does-it-work)
 * [Roadmap](https://github.com/textileio/textile-go/wiki#roadmap)
+* Getting Started
+  * [[Quick Start|Start]]
 * Concepts
   * [Filecoin](https://github.com/textileio/textile-go/wiki#filecoin)
   * [[Account Wallet|Wallet]]
