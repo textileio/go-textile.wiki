@@ -2,6 +2,8 @@ If you are using `textile` to develop and application, you may want to run the d
 
 To run your node in cafe mode you need to edit the config found in `.textile/repo/textile`.
 
+If you installed a release of textile-go, this will be in your HOME directory.
+
 You'll need to edit the `Cafe` entry. It should look like,
 
 ```
