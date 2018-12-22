@@ -54,7 +54,7 @@ Command Options:
 
 **Usage:**
   
-`textile [options] init [init`-options`]`  
+`textile [options] init [init-options]`  
   
 Initialize the node repository and exit.  
   
@@ -91,7 +91,7 @@ error, critical]. (default: error)
 
 **Usage:**
   
-`textile [options] migrate [migrate`-options`]`  
+`textile [options] migrate [migrate-options]`  
   
 Migrate the node repository and exit.  
   
@@ -108,7 +108,7 @@ used during init).
 
 **Usage:**
   
-`textile [options] daemon [daemon`-options`]`  
+`textile [options] daemon [daemon-options]`  
   
 Start a node daemon session.  
   
@@ -139,7 +139,7 @@ Help Options:
 
 **Usage:**
   
-`textile [options] address [address`-options`]`  
+`textile [options] address [address-options]`  
   
 Shows the local node's wallet address.  
   
@@ -181,7 +181,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] blocks get `  
+`textile [options] blocks get`  
   
 Gets a thread block by ID.  
   
@@ -202,7 +202,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] cafes add  `  
+`textile [options] cafes add`  
   
 Registers with a cafe and saves an expiring service session token.  
   
@@ -220,7 +220,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] cafes ls `  
+`textile [options] cafes ls`  
   
 List info about all active cafe sessions.  
   
@@ -238,7 +238,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] cafes get `  
+`textile [options] cafes get`  
   
 Gets and displays info about a cafe session.  
   
@@ -273,7 +273,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] cafes messages `  
+`textile [options] cafes messages`  
   
 Check for messages at all cafes. New messages are downloaded and processed opportunistically.  
   
@@ -292,7 +292,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] chat [chat`-options`]`  
+`textile [options] chat [chat-options]`  
   
 Starts an interactive chat session in a thread.  
 Omit the `--thread` option to use the default thread (if selected).  
@@ -315,7 +315,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] comments add `  
+`textile [options] comments add`  
   
 Adds a comment to a thread block.  
   
@@ -334,7 +334,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] comments ls `  
+`textile [options] comments ls`  
   
 Lists comments on a thread block.  
   
@@ -353,7 +353,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] comments get `  
+`textile [options] comments get`  
   
 Gets a thread comment by block ID.  
   
@@ -371,7 +371,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] comments ignore `  
+`textile [options] comments ignore`  
   
 Ignores a thread comment by its block ID.  
 This adds an "ignore" thread block targeted at the comment.  
@@ -392,7 +392,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] config [config`-options`]`  
+`textile [options] config [config-options]`  
   
 The config command controls configuration variables.  
 It works much like 'git config'. The configuration  
@@ -442,8 +442,9 @@ Client Options:
 
 **Usage:**
   
-`textile [options] contacts ls list known contacts.`  
-  
+`textile [options] contacts ls`
+
+List known contacts.  
 Include the `--thread` flag to list contacts for a given thread.  
   
 Help Options:  
@@ -461,7 +462,9 @@ Client Options:
 
 **Usage:**
   
-`textile [options] contacts get get contact information.`  
+`textile [options] contacts get`
+
+Get contact information.  
   
 Help Options:  
 `-h`, `--help`             Show this help message  
@@ -477,8 +480,9 @@ Client Options:
 
 **Usage:**
   
-`textile [options] contacts add add a new contact.`  
-  
+`textile [options] contacts add`
+
+Add a new contact.  
 Use the `--username` flag to specify a username.  
   
 Help Options:  
@@ -496,7 +500,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] add [add`-options`]`  
+`textile [options] add [add-options]`  
   
 Adds a file or directory of files to a thread. Files not supported  
 by the thread schema are ignored. Nested directories are included.  
@@ -522,7 +526,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] ls [ls`-options`]`  
+`textile [options] ls [ls-options]`  
   
 Paginates thread files.  
 Omit the `--thread` option to paginate all files.  
@@ -546,7 +550,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] get [get`-options`]`  
+`textile [options] get [get-options]`  
   
 Gets a thread file by block ID.  
   
@@ -565,7 +569,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] ignore [ignore`-options`]`  
+`textile [options] ignore [ignore-options]`  
   
 Ignores a thread file by its block ID.  
 This adds an "ignore" thread block targeted at the file.  
@@ -586,7 +590,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] keys [keys`-options`]`  
+`textile [options] keys [keys-options]`  
   
 Shows file keys under the given target from an add.  
   
@@ -607,7 +611,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] invites create `  
+`textile [options] invites create`  
   
 Creates a direct peer`-to-peer` or external invite to a thread.  
 Omit the `--peer` option to create an external invite.  
@@ -630,7 +634,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] invites ls `  
+`textile [options] invites ls`  
   
 Lists all pending thread invites.  
   
@@ -648,7 +652,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] invites accept `  
+`textile [options] invites accept`  
   
 Accepts a direct peer`-to-peer` or external invite to a thread.  
 Use the `--key` option with an external invite.  
@@ -669,7 +673,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] invites ignore `  
+`textile [options] invites ignore`  
   
 Ignores a direct peer`-to-peer` invite to a thread.  
   
@@ -690,7 +694,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] swarm connect `  
+`textile [options] swarm connect`  
   
 Opens a new direct connection to a peer address.  
   
@@ -713,7 +717,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] swarm peers `  
+`textile [options] swarm peers`  
   
 Lists the set of peers this node is connected to.  
   
@@ -735,7 +739,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] cat [cat`-options`]`  
+`textile [options] cat [cat-options]`  
   
 Displays the data behind an IPFS CID (hash).  
   
@@ -756,7 +760,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] likes add `  
+`textile [options] likes add`  
   
 Adds a like to a thread block.  
   
@@ -775,7 +779,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] likes ls `  
+`textile [options] likes ls`  
   
 Lists likes on a thread block.  
   
@@ -794,7 +798,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] likes get `  
+`textile [options] likes get`  
   
 Gets a thread like by block ID.  
   
@@ -812,7 +816,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] likes ignore `  
+`textile [options] likes ignore`  
   
 Ignores a thread like by its block ID.  
 This adds an "ignore" thread block targeted at the like.  
@@ -833,7 +837,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] logs [logs`-options`]`  
+`textile [options] logs [logs-options]`  
   
 List or change the verbosity of one or all subsystems log output.  
   
@@ -869,7 +873,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] messages add `  
+`textile [options] messages add`  
   
 Adds a message to a thread.  
 Omit the `--thread` option to use the default thread (if selected).  
@@ -890,7 +894,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] messages ls `  
+`textile [options] messages ls`  
   
 Paginates thread messages.  
 Omit the `--thread` option to paginate all messages.  
@@ -914,7 +918,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] messages get `  
+`textile [options] messages get`  
   
 Gets a thread message by block ID.  
   
@@ -932,7 +936,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] messages ignore `  
+`textile [options] messages ignore`  
   
 Ignores a thread message by its block ID.  
 This adds an "ignore" thread block targeted at the message.  
@@ -955,7 +959,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] notifications ls `  
+`textile [options] notifications ls`  
   
 Lists notifications.  
   
@@ -973,9 +977,9 @@ Client Options:
 
 **Usage:**
   
-`textile [options] notifications read `  
+`textile [options] notifications read`  
   
-Marks a notifiction as read by ID.  
+Marks a notification as read by ID.  
 "textile notifications read all" marks all as read.  
   
   
@@ -993,7 +997,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] peer [peer`-options`]`  
+`textile [options] peer [peer-options]`  
   
 Shows the local node's peer ID.  
   
@@ -1011,7 +1015,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] ping [ping`-options`]`  
+`textile [options] ping [ping-options]`  
   
 Pings another peer on the network, returning online|offline.  
   
@@ -1031,7 +1035,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] profile get `  
+`textile [options] profile get`  
   
 Gets the local node's public IPNS`-based` profile.  
   
@@ -1050,9 +1054,9 @@ Client Options:
 
 **Usage:**
   
-`textile [options] profile set `  
+`textile [options] profile set <avatar | username>`  
   
-Sets public profile username and avatar. <avatar | username>  
+Sets public profile username and avatar.   
   
 Help Options:  
 `-h`, `--help`      Show this help message  
@@ -1066,23 +1070,23 @@ username  Set username
 
 **Usage:**
   
-`textile [options] sub [sub`-options`]`  
+`textile [options] sub [sub-options]`  
   
 Subscribes to updates in a thread or all threads. An update is generated  
 when a new block is added to a thread.  
   
 There are several update types:  
   
-`-`  JOIN  
-`-`  ANNOUNCE  
-`-`  LEAVE  
-`-`  MESSAGE  
-`-`  FILES  
-`-`  COMMENT  
-`-`  LIKE  
-`-`  MERGE  
-`-`  IGNORE  
-`-`  FLAG  
+- `JOIN`  
+- `ANNOUNCE`  
+- `LEAVE`  
+- `MESSAGE`  
+- `FILES`  
+- `COMMENT`  
+- `LIKE`  
+- `MERGE`  
+- `IGNORE`  
+- `FLAG`  
   
 Use the `--thread` option to subscribe to events emmited from a specific thread.  
   
@@ -1108,7 +1112,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] threads add `  
+`textile [options] threads add`  
   
 Adds and joins a new thread.  
   
@@ -1131,7 +1135,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] threads ls `  
+`textile [options] threads ls`  
   
 Lists info on all threads.  
   
@@ -1149,7 +1153,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] threads get `  
+`textile [options] threads get`  
   
 Gets and displays info about a thread.  
   
@@ -1167,7 +1171,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] threads default `  
+`textile [options] threads default`  
   
 Gets and displays info about the default thread (if selected).  
   
@@ -1185,7 +1189,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] threads peers `  
+`textile [options] threads peers`  
   
 Lists all peers in a thread.  
 Omit the `--thread` option to use the default thread (if selected).  
@@ -1206,7 +1210,7 @@ Client Options:
 
 **Usage:**
   
-`textile [options] threads rm `  
+`textile [options] threads rm`  
   
 Leaves and removes a thread.  
   
@@ -1220,4 +1224,4 @@ Client Options:
 `--api-version=` API version to use (default: v0)  
   
 
-*Command output generated by a [very hacking Python script](https://gist.github.com/carsonfarmer/03f12e205e346b4beda10ed813edfa7b)!*
+*Command output generated by a [very hacky Python script](https://gist.github.com/carsonfarmer/03f12e205e346b4beda10ed813edfa7b)!*
