@@ -1,4 +1,4 @@
-Before you jump into using and playing with Textile, you'll need to have a working Textile binary. If you're interested in developing with Textile, you can [[follow these steps]|Development-Setup] to get your development environment setup, otherwise, you can download the latest [binary release](https://github.com/textileio/textile-go/releases):
+Before you jump into using and playing with Textile, you'll need to have a working Textile binary. If you're interested in developing with Textile, you can [[follow these steps|Development-Setup]] to get your development environment setup, otherwise, you can download the latest [binary release](https://github.com/textileio/textile-go/releases):
 
 ```
 wget https://github.com/textileio/textile-go/releases/download/{release}/textile-go_{release}_{os}-amd64.tar.gz
