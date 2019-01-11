@@ -32,4 +32,7 @@
   * [[Clients|Clients]]
     * [[Command-Line|Command-Line]]
     * React Native client
+* [[Mobile SDK|Mobile-SDK]]
+  * [[Overview|Mobile-Overview]]
+  * [[API Methods|Mobile-API-Methods]]
 * [[Glossary|Glossary]]
