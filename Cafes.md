@@ -13,7 +13,7 @@ Once you have registered with a given set of Cafes, you can list them `textile c
 
 If you are using Textile to develop an application, you may want to run your Textile daemon in _Cafe mode_. This means the node will be open for your app to relay messages to other users when they are offline, cache larger files (e.g. encrypted images) for the network, and help with the p2p discovery in general.
 
-To run your node in cafe mode you need to edit the config found at `.textile/repo/textile`, or use the built-in `config` (see [[Config|Config]]) commands, or specify custom Cafe options on node init (see `textile init --help` and/or the [[Daemon|Daemon]] wiki entry). If you've already installed `textile-go` and used the default settings, your config file will be in your `HOME` directory. You'll need to edit the `Cafe` entry (see also the [[Cafe section of the Config wiki|Config-File#cafe]]). You'll just change the field `"Open": false` to `"Open": true`, restart your daemon and you are off to the races!
+To run your node in cafe mode you need to edit the config found at `.textile/repo/textile`, or use the built-in `config` (see [[Config|Config-File]]) commands, or specify custom Cafe options on node init (see `textile init --help` and/or the [[Daemon|Daemon]] wiki entry). If you've already installed `textile-go` and used the default settings, your config file will be in your `HOME` directory. You'll need to edit the `Cafe` entry (see also the [[Cafe section of the Config wiki|Config-File#cafe]]). You'll just change the field `"Open": false` to `"Open": true`, restart your daemon and you are off to the races!
 
 # Cafe Setup
 
