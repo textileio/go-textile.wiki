@@ -34,4 +34,7 @@
 * [[Mobile Framework|Mobile-Framework]]
   * [[Overview|Mobile-Overview]]
   * [[Mobile SDK|Mobile-SDK]]
+* [[Additional Concepts|Additional]]
+  * [[Networking|Additional#Networking]]
+  * [[Security|Additional#Security]]
 * [[Glossary|Glossary]]
