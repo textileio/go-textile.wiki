@@ -10,7 +10,6 @@
   * [[Development Setup|Development-Setup]]
   * [[Quick Start|Quick-Start]]
 * Concepts
-  * [Filecoin](https://github.com/textileio/textile-go/wiki#filecoin)
   * [[Wallet|Wallet]]
     * [[Accounts|Wallet#accounts]]
     * [[Backup & Recovery|Recovery]]
