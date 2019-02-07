@@ -6,7 +6,7 @@ From the command-line, a new wallet can be generated with the `textile wallet in
 ```
 $textile wallet init
 -----------------------------------------------------------------------
-| blah inside blah blade interest blah chat blah basic blah when blah |
+| blah blah blah blade blah blah blah blah blah blah blah blah |
 -----------------------------------------------------------------------
 WARNING! Store these words above in a safe place!
 WARNING! If you lose your words, you will lose access to data in all derived accounts!
@@ -15,8 +15,8 @@ WARNING! Anyone who has access to these words can access your wallet accounts!
 Use: `wallet accounts` command to inspect more accounts.
 
 --- ACCOUNT 0 ---
-P9Rblahblahblahblahblahblahblahblahblahblahbla12
-SX6blahblahblahblahblahblahblahblahblahblahblaxY
+blahblahblahblahblahblahblahblahblahblahblahblah
+blahblahblahblahblahblahblahblahblahblahblahblah
 ```
 
 # Accounts
@@ -26,11 +26,11 @@ Accounts are generated via the wallet pass-phrase (as above) and are an [Ed25519
 From the command-line, a new account can be generated with the `textile wallet accounts` command. The output produces a new account address and key (see `textile wallet accounts --help` for details). Multiple accounts can be provisioned at once, to any arbitrary depth. An offset can also be supplied.
 
 ```
-$textile wallet accounts "blah blah blah blah blah blah blah blah blah blah blah blah -d 2 -o 1
+$textile wallet accounts "blah blah ... blah blah -d 2 -o 1
 --- ACCOUNT 1 ---
-P6SblahblahblahblahblahblahblahblahblahblahblaHH
-STGblahblahblahblahblahblahblahblahblahblahblaqe
+blahblahblahblahblahblahblahblahblahblahblahblah
+blahblahblahblahblahblahblahblahblahblahblahblah
 --- ACCOUNT 2 ---
-P9cblahblahblahblahblahblahblahblahblahblahblaMn
-SYWblahblahblahblahblahblahblahblahblahblahbla2j
+blahblahblahblahblahblahblahblahblahblahblahblah
+blahblahblahblahblahblahblahblahblahblahblahblah
 ```
