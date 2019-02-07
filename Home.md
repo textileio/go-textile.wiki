@@ -23,35 +23,8 @@
 
 ## How does it work?
 
-The following is a brief overview of some of the core concepts in Textile. For more detail, refer to the sidebar sections.
+At the core of Textile is the user account [[Wallet|Wallet]], which is backed by a mnemonic phrase for recovery. Each wallet can create any number of [[Accounts|Wallet#Accounts]], which are used to enter the network and sync your data between devices/apps.
 
-At the core of Textile is the user account wallet, which is backed by a mnemonic phrase for recovery. Each wallet can create any number of accounts, which are used to enter the network and sync your data between devices/apps.
+At a high level, a user account is a collection of operation-based [CRDTs](https://en.wikipedia.org/wiki/Conflict-free_replicated_data_type) called [[Threads|Threads]]. Threads are updated with messages called [[Blocks|Blocks]]. These Blocks are hash-linked together, forming a traversable tree. Practically speaking, a Thread represents a set of [[Files|Files]] and/or [[Messages|Messages]] potentially shared between users. You can create Threads that only accept certain types of files (photos, videos, etc.) This is achieved by building or using a built-in file [[Schema||Schema]]. Schemas provide a really powerful way to structure, encode, and encrypt your data.
 
-At a high level, a user account is a collection of operation-based [CRDTs](https://en.wikipedia.org/wiki/Conflict-free_replicated_data_type) called threads. Threads are updated with messages called blocks. These blocks are hash-linked together, forming a traversable tree. Practically speaking, a thread represents a set of files and/or messages potentially shared between users.
-
-You can create threads that only accept certain types of files (photos, videos, etc.) This is achieved by building or using a built-in file schema. Schemas provide a really powerful way to structure, encode, and encrypt your data.
-
-The following shows some threads within a (hypothetical) wallet’s first account.
-
-    Account Wallet
-    --------------
-    Account0 ---- Threads
-    Account1      -------
-    Account2      Account Peers (devices/apps): JOIN(ap1)<---JOIN(ap2)...
-    Account3      My Photos (private): JOIN(ap1,ap2)<---FILES(ap2)<---FILES(ap3)...
-    ...           Cat Videos (public): JOIN(p1,(ap1,ap2))<---FILES(p1)<---MESSAGE(ap1)...
-                  Team Chat (open): JOIN(p2,p3,(ap1,ap2)<---MESSAGE(p3)<---MESSAGE(p2)...
-
-`Account0` has a private[add wiki link] thread for photos (perhaps a camera roll), some public[add wiki link] (shared) videos, and an open[add wiki link] team chat thread. Account devices/apps are synced with an internal private thread (in this case, account peers `ap1` and `ap2`).
-
-Account recovery is handled by a network of federated Textile nodes called Cafes[add wiki link], which offer backup and offline inbox-ing services to other peers. Re
-
-Read more about threads, blocks, file schemas, sharing, cafes, and more -->
-
-## Roadmap
-To-do.
-- [ ] Finish account recovery mechanism
-
-## Filecoin
-
-Textile has big hopes for [Filecoin](https://filecoin.io/). We’ll be working hard to integrate the Filecoin node into Textile’s cafe mode as part of a more robust and flexible backup service.
+Account recovery is handled by a network of federated Textile nodes called [[Cafes|Cafes]], which offer backup and offline inboxing services to other peers. Read more about Threads, Blocks, Files and Schemas, as well as Sharing, Cafes, and more via the sidebar links to the right 👉.
