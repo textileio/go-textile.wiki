@@ -12,10 +12,9 @@
   * [[Run Cafe|Run-Cafe]]
 * Concepts
   * [Filecoin](https://github.com/textileio/textile-go/wiki#filecoin)
-  * [[Account Wallet|Wallet]]
-    * Mnemonic handling
-    * Accessing more accounts
-    * Recovery
+  * [[Wallet|Wallet]]
+    * [[Accounts|Accounts]]
+    * [[Backup & Recovery|Recovery]]
   * [[Threads|Threads]]
     * Thread Types
   * [[Blocks|Blocks]]
