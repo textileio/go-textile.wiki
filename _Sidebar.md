@@ -16,7 +16,8 @@
     * [[Accounts|Wallet#accounts]]
     * [[Backup & Recovery|Recovery]]
   * [[Threads|Threads]]
-    * Thread Types
+    * [[Conflict Resolution|Threads#conflict-avoidanceresolution]]
+    * [[Thread Types|Threads#threadtypes]]
   * [[Blocks|Blocks]]
     * Block Types
   * [[Files|Files]]
