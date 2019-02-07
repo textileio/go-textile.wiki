@@ -1,0 +1,1 @@
+The Textile daemon is a program that runs as a "background" process (without a terminal or user interface), waiting for events to occur and offering services. It can be accessed via a client (e.g., command-line client), and exposes a number of commands and APIs for interacting with the Textile network and its associated data.
