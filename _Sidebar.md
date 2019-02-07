@@ -9,7 +9,6 @@
 * [[Getting Started|Getting-Started]]
   * [[Development Setup|Development-Setup]]
   * [[Quick Start|Quick-Start]]
-  * [[Run Cafe|Run-Cafe]]
 * Concepts
   * [Filecoin](https://github.com/textileio/textile-go/wiki#filecoin)
   * [[Wallet|Wallet]]
