@@ -13,7 +13,7 @@
 * Concepts
   * [Filecoin](https://github.com/textileio/textile-go/wiki#filecoin)
   * [[Wallet|Wallet]]
-    * [[Accounts|Accounts]]
+    * [[Accounts|Wallet#accounts]]
     * [[Backup & Recovery|Recovery]]
   * [[Threads|Threads]]
     * Thread Types
