@@ -17,7 +17,7 @@
     * [[Conflict Resolution|Threads#conflict-avoidanceresolution]]
     * [[Thread Types|Threads#threadtypes]]
   * [[Blocks|Blocks]]
-    * Block Types
+    * [[Block Types|Blocks#Block-Types]]
   * [[Messages|Messages]]
   * [[Files|Files]]
   * [[Schemas|Schemas]]
