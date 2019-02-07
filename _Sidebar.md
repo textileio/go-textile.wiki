@@ -24,8 +24,8 @@
   * [[Mills|Mills]]
   * [[Messages|Messages]]
   * [[Cafes|Cafes]]
-    * Adding a Cafe
-    * Removing a Cafe
+    * [[Interacting with Cafes|Cafes#interactingwithcafes]]
+    * [[Cafe Mode and Setup|Cafes#cafemode]]
   * [[Config File|Config-File]]
   * [[Daemon|Daemon]]
   * [[Clients|Clients]]
