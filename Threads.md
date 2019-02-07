@@ -1,78 +1,108 @@
-On the surface, you can think of a Thread like a decentralized database, shared between specific participants. We built Threads into the fabric of Textile because group members need a record of who shared what data, and when. This simple concept is actually quite powerful -- for those familiar with mobile app development, think Realm or Firebase but without the centralized servers.
+Threads are built into the fabric of Textile as a way to allow group members to keep a record of who shared what data, and when. This simple concept is actually quite powerful — and on the surface, you can think of a Thread like a decentralized database, shared between specific participants. Textile Threads are specifically designed to work well in mobile, offline first scenarios, where peers are constantly coming and going. This means avoiding state conflicts is a central focus of their operation. This issue comes up frequently when working collaboratively on documents, updating shared databases, etc.
 
-# Requirements
+## Conflict Avoidance/Resolution
 
-When developing Threads, we identified five key features required to support our initial use case:
+For the purposes of updating a shared Thread of photos or similar data, it turns out that an [operation-based CRDT](https://en.wikipedia.org/wiki/Conflict-free_replicated_data_type) that supports append-only operations is pretty much all you need to get going. You can think of Textile's Threads CRDT (which shares some ideas with `ipfs-log`) setup as an immutable, append-only tree that can be used to model a mutable, shared state between peers. Every entry in the tree is saved on IPFS, and each points to a hash of previous entry(ies) forming a graph. These trees can be [3-way and fast-forward merged](https://www.atlassian.com/git/tutorials/using-branches/git-merge).
 
-1. A mechanism to share and receive state updates within a group of n users
-    * To enable photo sharing (and other common interactions such as likes and comments) among a group of friends and/or colleagues, some concept of a shared state is required.
-2. A way to ensure the shared state stays resilient to peers dropping out or latency issues
-    * Since we're operating in a mobile environment, we have to expect peers to continually drop 'offline' due to coverage issues, app back-grounding, battery optimizations, and a whole slew of other reasons for a mobile device to be cut off from a network.
-3. A way to avoid state conflicts with other members of the group
-    * On top of the requirements above, when peers do come back online, we don’t want any state changes that were made by other members of the group while they were disconnected from the network to conflict with their own local changes.
-4. A mechanism to recover the full state from the network as a whole
-    * Another important consideration in the mobile world is that the number of users (out of n) that are online at any given time is generally unknown, and quite possibly zero. To reiterate, we want a decentralized shared state, but it has to work even when you are the only member online. This means we have to assume the full group state may not ever be directly accessible (i.e., downloadable) from a single group member. This is in contrast to something like Bitcoin, where new nodes are able to download the full blockchain from any connected peer.
-5. A way to link updates via their content, rather than where they are stored
-    * Since we are building on top of the IPFS network, and would like to eventually support a Filecoin-based future in which users can select from a multitude of decentralized storage providers, Threads need to embrace content addressing, rather than location addressing. This makes it easy to grow and change the underlying network, without affecting data access and sharing.
+For those familiar with git and other similar system, you might be thinking this sounds a lot like a [git hash tree](https://blog.thoughtram.io/git/2014/11/18/the-anatomy-of-a-git-commit.html#meet-the-tree-object), [Merkle DAG](https://twitter.com/Textile01/status/1004436869734543360), or even a [blockchain](https://en.wikipedia.org/wiki/Blockchain). And you’d be right! The concepts are very similar, and this buys us some really nice properties for building and maintaining a shared state. By modeling our shared Thread state in this way, we benefit from tried and tested methods for allowing a peer to incorporate other peers' updates into their state while maintaining history (via fast-forwards and three-way merging for example).
 
-With these requirements in mind, let’s break down our solutions into their individual components...
+Each Thread is essentially a chain of updates, where each update represents some specific action or event. For instance, when you create a new Thread, under-the-hood you are actually creating a `JOIN` update on a new Thread chain. Similarly, when you update the Thread via a new photo (`FILES` update), or message (`MESSAGE` update), you're actually updating that Thread chain. After each modification, the `HEAD` of the Thread will point to the latest update.
 
-# Solutions
-
-## 1. Handling Updates
-
-*A peer-to-peer network with structured updates*
-
-First things first: how do we handle state updates between a set of distributed peers? This is mostly about peer-to-peer (p2p) networking. And when it comes to communicating between heterogeneous network devices (computers, phones, IoT devices, etc), we actually need many different types of network protocols. That way, no matter what type of device we are talking about -- be it a phone, desktop computer, browser, or Internet-enabled fridge -- it is able to communicate with other devices located in the same room, or on the other side of the planet.
-
-We use the super amazing `libp2`p library for our networking needs. `libp2p` is a networking stack and library (you might have heard it called a protocol suite) modularized out of the IPFS project, and bundled separately for other tools to use. Essentially, `libp2p` does all the heavy network lifting so that we can focus on our core task: exchanging updates between communicating peers.
-
-Like many IPFS-based projects, we use Protocol Buffers for over-the-wire communication, and advanced cryptographic algorithms to secure those messages. Essentially, each update to the shared group state is just an encrypted Profobuf message with two parts: a header with author and date info, and a body with the type-specific data. These pieces are sent in their own inner-'envelope' which contains a link to the encrypted message and the Thread ID. This inner-envelope is then signed by the sender and placed into the wire 'envelope' along with it's signature. You can read more about some of the cryptographic tools Textile uses in this previous article. You can also check out how we structure our Protobuf messages, learn a bit more about how secio works, plus check out some recent updates to message encryption while you're at it.
-
-## 2. Network Resilience
-
-*Support offline messaging so peers can come and go*
-
-If you are at all familiar with `libp2p`, then you might be thinking "ah libp2p has a pubsub layer that would be perfect for exchanging updates to a group of connecting peers". And while you'd certainly be right, there are a few key limitations that makes using pubsub for something like Threads pretty cumbersome. On top of this, while pubsub is super nice for things like chat rooms or distributed services, it is a 'fire-and-forget' messaging protocol, meaning that once a peer publishes a message, it is up to its peers to ensure they are listening for the right message at the right time. To circumvent this, some pubsub systems introduce message echoing, to ensure a message stays in the system long enough to be picked up by the peers who might need it. However, this can lead to really noisy network traffic, and is really just a band-aid over a larger issue.
-
-So this starts to get at our second requirement, that the shared state stays resilient to peers dropping out. We need to assume peers might not be around to receive important messages in 'real-time', which is a common problem with p2p systems. Right now, Textile addresses this problem by enabling what you might call offline messaging. 
-
-<INSERT INFORMATION ABOUT CAFE-BASED OFFLINE INBOXING HERE>
-
-So, when a peer we want to communicate with is offline, rather than blindly sending them a message that will never be received, we post a message to a cafe, and the peer in question can then retrieve that message the next time they come online again. Conceptually simple, and works well in practice.
-
-## 3 & 4. Avoiding Conflicts & State Recovery
-
-*Use a CRDT to keep an immutable history across peers*
-
-Ok, so our next requirement and its associated solution have received a great deal of research and development attention over the years. The question of "how to avoid state conflicts with other members of a group?" comes up when working collaboratively on documents, updating shared databases, etc. For the purposes of updating a shared Thread of photos, it turns out that an operation-based CRDT that supports append-only operations is pretty much all you need to get going. You can think of Textile’s CRDT (which shares some ideas with ipfs-log) setup as an immutable, append-only tree that can be used to model a mutable, shared state between peers. Every entry in the tree is saved on IPFS, and each points to a hash of previous entry(ies) forming a graph. These trees can be 3-way and fast-forward merged.
-
-Speaking of forks and joins, for those familiar with git and other similar system, you might be thinking this sounds a lot like a git hash tree, Merkle DAG, or even a blockchain. And you’d be right! The concepts are very similar, and this buys us some really nice properties for building and maintaining a shared state. By modeling our shared Thread state in this way, we benefit from tried and tested methods for allowing a peer to incorporate other peers’ updates into their state while maintaining history (via fast-forwards and three-way merging for example).
-
-So what does this look like in practice? Currently -- because things might change as we make improvements to the underlying implementation -- each Thread is essentially a chain of updates, where each update represents some specific action or event. For instance, when you create a new Thread, under-the-hood you are actually creating a JOIN update on a new Thread chain. Similarly, when you update the Thread via a new photo (FILE update), comment, or like (ANNOTATION update), you’re actually updating that Thread chain. After each modification, the HEAD of the Thread will point to the latest update.
+## Example
 
 To give you a better idea of what exactly we're talking about, consider the following set of operations: User A creates a new Thread, and adds a Photo. They then externally invite User B (sent via some other secure communication channel), who eventually joins the Thread. But before User B is able to join the Thread, User A adds another Photo, moving the Thread’s HEAD forward. By the time User B joins the Thread, they'd end up with a Thread sequence that looks something like this:
 
-<INSERT IMAGE HERE>
+![Thread join example. Solid arrows point towards the ‘parent’ of a given update, over-the-wire communications are indicated with a 📶-style arrow, and messages that are rebroadcast (e.g., via the welcome message) are indicated with a dashed arrow. Similarly, merges point to both their parent updates.](https://cdn-images-1.medium.com/max/2400/1*h9eNwOauuT7mMeS4o-yGbw.png)
+
+> Thread join example. Solid arrows point towards the 'parent' of a given update, over-the-wire communications are indicated with a 📶-style arrow, and messages that are rebroadcast (e.g., via the welcome message) are indicated with a dashed arrow. Similarly, merges point to both their parent updates.
 
 Here, we see the merge happening at the end of the sequence because the bottom peer is joining via an external invite that is no longer HEAD , forcing them to merge the most recent DATA update with their own JOIN update. But since merge results are deterministic (given the same parents), both peers create the MERGE update locally, and do not broadcast them to avoid trading merges back and forth.
 
-A more complete sequence is given in the following figure. Suppose User A goes ‘offline’ (e.g., their phone goes to sleep, they shut down the app, they lose their data connection, etc), and in the mean time, both Users A and B update the Thread, with User A adding an ANNOTATION update, and User B adding a new Photo (DATA update). Now, when User A comes back online, there is a conflict, and both Users create a MERGE update to remedy this. A MERGE update has two parents, in this case, the DATA and ANNOTATION update from the different users. As always, the HEAD continues to point to the latest update (which in the example below eventually becomes an ANNOTATION from User B). Once both peers are online again, the more straightforward update and transmit mode of operation can continue.
+A more complete sequence is given in the following figure. Suppose User A goes 'offline' (e.g., their phone goes to sleep, they shut down the app, they lose their data connection, etc), and in the mean time, both Users A and B update the Thread, with User A adding an `ANNOTATION` update, and User B adding a new Photo (`FILES` update). Now, when User A comes back online, there is a conflict, and both Users create a MERGE update to remedy this. A `MERGE` update has two parents, in this case, the `FILES` and `ANNOTATION` update from the different users. As always, the HEAD continues to point to the latest update (which in the example below eventually becomes an `ANNOTATION` from User B). Once both peers are online again, the more straightforward update and transmit mode of operation can continue.
 
-<INSERT IMAGE HERE>
+![More complex Thread interaction where one or more peers are temporarily offline. Note that an external invite is the same as a normal invite, but the invite details are encrypted with a single use key, which is sharable with the invite update location.](https://cdn-images-1.medium.com/max/1600/1*3EuEtFHqUtALTczIeZ8_eg.png)
 
-The same properties that make hash trees or blockchains useful for developing a shared, consistent (consensus-driven) state, also makes it possible to address our fourth requirement: the ability to recover the full state from the network as a whole. Because each Thread update references its parent(s), given a single point on the Thread chain, we can trace back all the way to the beginning of the Thread. For example, at any point along the sequence in the above figures, a peer can trace back the history of the Thread, as indicated by the solid arrows. This works particularly nicely when a peer JOINs a thread, even at a point prior to the current HEAD. They can simply JOIN, and any existing Thread member can send them the latest HEAD (even via offline messages if needed). From here, they can explore the entire history of the Thread with ease. This is all really similar to git commit speak, in which one only needs to know about a single commit to be able to trace back the entire history of a code project; it’s also essentially how blockchains work.
+> More complex Thread interaction where one or more peers are temporarily offline. Note that an external invite is the same as a normal invite, but the invite details are encrypted with a single use key, which is sharable with the invite update location.
 
-## 5. Content Addressing
-
-*Store everything on IPFS and get ready to scale*
-
-As we alluded to earlier, each update to a Thread is backed by an IPFS CID hash (i.e., they are content addressable chunks of data on IPFS). This means where the data is stored is no longer relevant… IPFS will find it on the network via it’s hash. This helps us address our fifth requirement, that we have a way to link updates via their content, rather than where they are stored. We’ve covered this topic a lot in the past, but for the uninitiated, the next paragraph provides a summary of how content addressing on IPFS works (pulled from this previous article).
-
-Rather than referencing a file or chunk of data by its location (think HTTP), we reference it via its fingerprint. In IPFS and other such systems, this means identifying content by its cryptographic hash, or even better, a self-describing content-addressed identifier (multihash). A cryptographic hash is a (relatively) short alphanumeric string that’s calculated by running your content through a cryptographic hash function (like SHA). For example, when the (unencrypted) Textile logo is added to IPFS, its multihash ends up being QmbgGgWW3vH7v9FDxVCzcouKGChqGEjtf6YLDUgSHnk5J2. This ‘hash’ is actually the CID (Content IDentifier) for that file, computed from the raw data within that PNG. It is guaranteed to be cryptographically unique to the contents of that file, and that file only. If we change that file by even one bit, the hash will become something completely different.
-
-Now, when we want to access a file over IPFS (like the above logo), we can simply ask the IPFS network for the file with that exact CID, the network will find the peers that have the data (using a DHT), retrieve it, and verify (using the CID) that it’s the correct file. What this means is we can technically get the file from multiple places because as long as the file matches the hash, we know we’re getting the right data. Which brings us to the solution to our final requirement… use IPFS! For now, Textile is maintaining a network of large, homogeneous, volunteer nodes (we call them Cafes) to ‘pin’ and store content on IPFS. It is important to note here that the other nodes doing the pinning are the same as the nodes on your phone — Textile Nodes that offer a pinning service to other peers. Soon, we’ll allow users to elect their own Cafe nodes, add even add additional nodes for redundancy. All this could eventually be driven by Filecoin for even greater scalablility and flexibility.
+The same properties that make hash trees or blockchains useful for developing a shared, consistent (consensus-driven) state, also makes it possible to recover the full state of a Thread from the network as a whole. Because each Thread update references its parent(s), given a single point on the Thread chain, we can trace back all the way to the beginning of the Thread. For example, at any point along the sequence in the above figures, a peer can trace back the history of the Thread, as indicated by the solid arrows. This works particularly nicely when a peer `JOIN`s a thread, even at a point prior to the current `HEAD`. They can simply `JOIN`, and any existing Thread member can send them the latest `HEAD` (even via offline messages if needed). From here, they can explore the entire history of the Thread with ease. This is all really similar to git commit speak, in which one only needs to know about a single commit to be able to trace back the entire history of a code project; it’s also essentially how blockchains work.
 
 # Thread Types
 
-Currently, Textile supports three types of Threads, *Private*, *Public*, and *Open*. As you might have guessed, Private Threads are only accessible via the account that created them, and may be used for *Internal* or app-based applications such as tracking different account devices, or *User*-specific applications such as a private camera-roll. Similarly, Public Threads are accessible to any peer that has been invited to the Thread, but only the *Initiator* can actually modify the Thread in any way. These types of Threads are useful for public, one-way consumable feeds. Conversely, an Open Thread is one in which any peer that has been invited to join the Thread can modify it, invite others, etc. These are the most common type of Thread. They can support things like multi-way chat, community-curated feeds, and are currently used in Textile Photos for private groups to share photos.
+Currently, Textile supports four types of Threads, 'private', 'read_only', 'public', or 'open' to support different levels of _Access Control_. As you might have guessed, private Threads are only accessible via the account that created them, and may be used for *internal* or app-based applications such as tracking different account devices, or *user*-specific applications such as a private camera-roll. Similarly, read_only Threads are accessible to any peer that has been invited to the Thread, but only the *initiator* can actually modify the Thread in any way, whereas public Threads support annotations by *non-initiators*. These types of Threads are useful for public, one-way consumable feeds. Conversely, an open Thread is one in which any peer that has been invited to join the Thread can modify it, invite others, etc. These are the most common type of Thread. They can support things like multi-way chat, community-curated feeds, and are currently used in Textile Photos for private groups to share photos.
+
+In addition to Thread Types for Access Control, Textile supports _Thread Sharing_ for Sharing Control. When configuring a Thread, a `Type` field specifies the Thread type as specified above ('private', 'read_only', 'public', or 'open'.), and a `Sharing` field specifies if sharing is allowed and by whom. Options include 'not-shared', 'invite-only', and 'shared'. For 'not-shared', the Thread is pinned to a given set of "members", whereas 'invite-only' means only the initiator can invite additional peers. The least restrictive option ('shared') means that any existing member of the Thread may share/invite the Thread with others. Finally, an additional `Members` field, can be used to control which peers are able to join a given Thread. If this field is left empty, then all peers are potential members, and invites are governed entirely by the `Sharing` field. If this field contains one or more peers, then only those peers are permitted to interact with the given Thread. It is important to note that an invite-only Thread with a fixed members list means that invites can only be sent to the member list by the initiator, whereas an invite-only Thread with an empty member list means that invites can be sent to anyone by the initiator. This is important because _all_ members of a Thread should expect that the member list is _either_ fixed or not. For example, imagine a 1-1 conversation where the other peer invites a stranger in. If you had joined with the notion that the initiator _could_ invite others (not fixed member list) then you might expect that could happen and behave slightly differently? To help illustrate the restrictions these fields provide, here is a table to give a rough idea of the available options:
+
+```
+Thread Type controls read (R), annotate (A), and write (W) access:
+
+private   --> initiator: RAW, members:
+read-only --> initiator: RAW, members: R
+public    --> initiator: RAW, members: RA
+open      --> initiator: RAW, members: RAW
+
+Thread Sharing style controls if (Y/N) a thread can be shared:
+
+not-shared  --> initiator: N, members: N
+invite-only --> initiator: Y, members: N
+shared      --> initiator: Y, members: Y
+```
+
+For example, a personal camera roll backup might be private and not-shared, whereas an open group (default in Textile Photos app) would be open _and_ shared. Alternatively, you could support a 'closed' group by using an open, but invite-only Thread. With three 'knobs' to adjust, the combination of Thread types is quite extensive, and may facilitate new and interesting types of interactions. We do not pretend to have uses for all combinations, and some combinations may be redundant, or even contradicting in some cases (for example, an 'open', 'shared' Thread with a 'members' list of 1 is essentially just a private Thread, because membership trumps the other options).
+
+# From the Command-line
+
+From the command-line, Threads can be added, listed, accessed, removed, and their members can be queried. See `textile theads --help` for details. The most basic operation, adding a new Thread, takes multiple (mostly optional) inputs, and produces a new, empty Thread. Inputs can include a `key`, which is a locally unique key used by an app to identify this thread on recovery, a `type`, which sets the thread type as discussed above, a `sharing` option, which controls the sharing control as discussed above, and a `member` option to control Thread membership. This one can be used multiple times to include multiple peers, or left blank to include any/all peers. The additional options, `schema`, `media`, and `camera-roll` are used to control the [[Schema|Schemas]] used for the Thread, and are discussed elsewhere.
+
+```
+$ textile threads add --type 'open' --sharing 'shared' --media "My Open+Shared+Media Thread"
+{
+    "id": "blahblahblahblahblahblahblahblah",
+    "key": "somelongalphanumerickey",
+    "name": "My Open+Shared+Media Thread",
+    "schema": {
+        "name": "media",
+        "pin": true,
+        "plaintext": false,
+        "links": {
+            "large": {
+                "use": ":file",
+                "pin": false,
+                "plaintext": false,
+                "mill": "/image/resize",
+                "opts": {
+                    "quality": "80",
+                    "width": "800"
+                }
+            },
+            "small": {
+                "use": ":file",
+                "pin": false,
+                "plaintext": false,
+                "mill": "/image/resize",
+                "opts": {
+                    "quality": "80",
+                    "width": "320"
+                }
+            },
+            "thumb": {
+                "use": "large",
+                "pin": true,
+                "plaintext": false,
+                "mill": "/image/resize",
+                "opts": {
+                    "quality": "80",
+                    "width": "100"
+                }
+            }
+        }
+    },
+    "schema_id": "Qmblahblablablahbnlajbnlajlk",
+    "initiator": "P4blahblahblahblahbla",
+    "type": "OPEN",
+    "sharing": "SHARED",
+    "state": "LOADED",
+    "peer_cnt": 1,
+    "block_cnt": 1,
+    "file_cnt": 0
+}
+```
