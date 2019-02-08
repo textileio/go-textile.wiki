@@ -12,7 +12,7 @@ Textile Threads support eleven different Block `Types`. Each type describes a sp
 
 | Type | Description |
 |---|---|
-| Merge | See [Threads](./Threads#Example]] for details. A Merge block is used for conflict resolution, and always has _two_ parents. |
+| Merge | See [Threads](./Threads#Example) for details. A Merge block is used for conflict resolution, and always has _two_ parents. |
 | Ignore | An Ignore block is used to 'delete' or otherwise request that peers ignore or remove a previous Block from the Thread (currently not used in Textile Photos) |
 | Flag | A Flag block is used to 'highlight' a given previous Block. It is currently not used in Textile Photos, but could be used by an application developer to 'star' an item, flag it as inappropriate, or even mark it for removal or some other 'state'. |
 | Join | A Join block is used when a peer joins a Thread. |
