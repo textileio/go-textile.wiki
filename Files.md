@@ -1,8 +1,8 @@
-In addition to [[Messages|Messages]] and the various [[Thread|Threads]] annotation [[Blocks|Blocks]], Textile supports adding arbitrary files/data to Threads. These Files are a specific type of Block update, and are required to conform to a Thread's [[Schema|Schemas]]. 
+In addition to [[Messages|Messages]] and the various [[Thread|Threads]] annotation [[Blocks|Blocks]], Textile supports adding arbitrary files/data to Threads. These Files are a specific type of Block update, and are required to conform to a Thread's [[Schema|Schemas]]. For most applications, Thread Files are the primary means of adding content to a Thread. Files can (currently) range from raw data 'Blobs', to Photos, to JSON documents. Adding additional File input types is as 'simple' as adding additional Mills.
 
 Several steps are required to add a File (or directory of Files) to a Textile Thread. Firstly, a Schema must be defined for the given Thread (see [[Schemas|Schemas]] for details), then the File(s) must be Milled (see [[Mills|Schemas#Mills]]), and the milled output (a `Directory` which is a `map` of [`Files`](https://github.com/textileio/textile-go/blob/master/repo/model.go#L11)) is then added to the Thread. Here the milled Files's top-level CID hash is used as the 'target' argument (see [[Blocks|Blocks]] for details).
 
-A `File` itself has two components:
+A `File` object itself has two components:
 
 * A local index
 
@@ -11,6 +11,8 @@ To-do.
 * The actual data
 
 To-do.
+
+The data model is represented by the table below.
 
 #### Model
 
