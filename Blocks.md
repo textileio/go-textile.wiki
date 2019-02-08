@@ -12,14 +12,14 @@ Textile Threads support eleven different Block `Types`. Each type describes a sp
 
 | Type | Description |
 |---|---|
-| Merge | See [Threads](./Threads#Example) for details. A Merge block is used for conflict resolution, and always has _two_ parents. |
-| Ignore | An Ignore block is used to 'delete' or otherwise request that peers ignore or remove a previous Block from the Thread (currently not used in Textile Photos) |
-| Flag | A Flag block is used to 'highlight' a given previous Block. It is currently not used in Textile Photos, but could be used by an application developer to 'star' an item, flag it as inappropriate, or even mark it for removal or some other 'state'. |
-| Join | A Join block is used when a peer joins a Thread. |
-| Leave | A Leave block is used when a peer leaves a Thread. Leaves have no payload. |
-| Announce | An Announce block is used to announce information to all members of a Thread, such as when a user updates their avatar, or changes their username. |
-| Message | A Message block represents and 'standalone' message or piece of text. This might be a message in a chat application, or a specific text-based update. |
-| Files | a Files block is used to add data to a Thread. In Textile Photos, this is generally a new Photo. However, and File object can be used. See [[Files|Files]] for details. |
-| Comment | A Comment block is used to annotate a previous block with textual information. This is commonly used to allow peers to 'comment' on a given Photo or post. Any other type of Block could be a target for a Comment Block (including another Comment block). |
-| Like | A Like block is used to annotate a previous block with a 'like' flag. This is commonly used to allow peers to 'like' a given Photo or post. Any other type of Block could be a target for a Like Block (including another Like block). |
-| Invite | An Invite block is used to indicate an invite to the Thread has been created. The type of invite will depend on how it was created, and could be a 'direct' or 'open' invite. |
+| Merge | Used for conflict resolution, and always has _two_ parents. See [Threads](./Threads#Example) for details. |
+| Ignore | Used to 'delete' or otherwise request that peers ignore or remove a previous Block from the Thread (currently not used in Textile Photos) |
+| Flag | Used to 'highlight' a given previous Block. It is currently not used in Textile Photos, but could be used by an application developer to 'star' an item, flag it as inappropriate, or even mark it for removal or some other 'state'. |
+| Join | Used when a peer joins a Thread. |
+| Leave | Used when a peer leaves a Thread. Leaves have no payload. |
+| Announce | Used to announce information to all members of a Thread, such as when a user updates their avatar, or changes their username. |
+| Message | Represents and 'standalone' message or piece of text. This might be a message in a chat application, or a specific text-based update. |
+| Files | Used to add data to a Thread. In Textile Photos, this is generally a new Photo. However, and File object can be used. See [Files](./Files) for details. |
+| Comment | Used to annotate a previous block with textual information. This is commonly used to allow peers to 'comment' on a given Photo or post. Any other type of Block could be a target for a Comment Block (including another Comment block). |
+| Like | Used to annotate a previous block with a 'like' flag. This is commonly used to allow peers to 'like' a given Photo or post. Any other type of Block could be a target for a Like Block (including another Like block). |
+| Invite | Used to indicate an invite to the Thread has been created. The type of invite will depend on how it was created, and could be a 'direct' or 'open' invite. |
