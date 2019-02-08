@@ -28,6 +28,7 @@
     * [[Cafe Mode and Setup|Cafes#cafe-mode]]
   * [[Config|Config-File]]
   * [[Daemon|Daemon]]
+  * [[REST API|REST-API]]
   * [[Clients|Clients]]
     * [[Command-Line|Command-Line]]
     * [[React Native client|React-Native-Client]]
