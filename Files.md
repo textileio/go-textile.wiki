@@ -1,4 +1,8 @@
-A `File` has two components:
+In addition to [[Messages|Messages]] and the various [[Thread|Threads]] annotation [[Blocks|Blocks]], Textile supports adding arbitrary files/data to Threads. These Files are a specific type of Block update, and are required to conform to a Thread's [[Schema|Schemas]]. 
+
+Several steps are required to add a File (or directory of Files) to a Textile Thread. Firstly, a Schema must be defined for the given Thread (see [[Schemas|Schemas]] for details), then the File(s) must be Milled (see [[Mills|Schemas#Mills]]), and the milled output (a `Directory` which is a `map` of [`Files`](https://github.com/textileio/textile-go/blob/master/repo/model.go#L11)) is then added to the Thread. Here the milled Files's top-level CID hash is used as the 'target' argument (see [[Blocks|Blocks]] for details).
+
+A `File` itself has two components:
 
 * A local index
 
