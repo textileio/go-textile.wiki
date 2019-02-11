@@ -23,7 +23,7 @@
   * [[Files|Files]]
   * [[Schemas|Schemas]]
     * [[Mills|Schemas#Mills]]
-    * [[Default/Included Schemas|Default-Schemas]]
+    * [[Default Schemas|Default-Schemas]]
   * [[Cafes|Cafes]]
     * [[Interacting with Cafes|Cafes#interacting-with-cafes]]
     * [[Cafe Mode and Setup|Cafes#cafe-mode]]
