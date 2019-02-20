@@ -42,3 +42,4 @@
 * [[Legal|Legal]]
   * [[Privacy Policy|Privacy-Policy]]
   * [[Terms of Service|Terms-of-Service]]
+  * [[Code of Conduct||Contributor-Covenant-Code-of-Conduct]]
