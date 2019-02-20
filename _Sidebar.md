@@ -40,5 +40,5 @@
   * [[Security|Additional#Security]]
 * [[Glossary|Glossary]]
 * [[Legal|Legal]]
-  * [[Privacy Policy|Privacy]]
+  * [[Privacy Policy|Privacy-Policy]]
   * [[Terms of Service|Terms-of-Service]]
