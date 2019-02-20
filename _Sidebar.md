@@ -39,3 +39,6 @@
   * [[Networking|Additional#Networking]]
   * [[Security|Additional#Security]]
 * [[Glossary|Glossary]]
+* [[Legal|Legal]]
+  * [[Privacy Policy|Privacy]]
+  * [[Terms of Service|Terms]]
