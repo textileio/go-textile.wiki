@@ -53,3 +53,16 @@ type Result struct {
     Meta map[string]interface{}
 }
 ```
+
+Currently, Textile supports five Mill 'endpoints' or methods: 
+* `blob`: Takes a binary data blob, and optionally encrypts it, before adding to IPFS,
+and returns a file object
+* `schema`: Takes a JSON-based Schema, validates it, adds it to IPFS, and returns a file object
+* `json`: Takes an input JSON document, validates it according to its schema.org definition,
+optionally encrypts the output before adding to IPFS, and returns a file object
+* `image/resize`: Takes an input image, and resizes/resamples it (optionally encrypting output),
+before adding to IPFS, and returns a file object
+* `image/exif`: Takes an input image, and extracts its EXIF data (optionally encrypting output),
+before adding to IPFS, and returns a file object
+
+See [[REST-API]] wiki entry for additional details and API parameters. It is also relatively easy to add new Mill endpoints. If you'd like to contribute new endpoints, or require a specific endpoint for your application or idea, please get in touch!
