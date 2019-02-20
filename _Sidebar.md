@@ -32,7 +32,7 @@
 * [[REST API|REST-API]]
 * [[Clients|Clients]]
   * [[Command-Line|Command-Line]]
-  * [[React Native|React-Native]]
+  * [[React Native SDK|React-Native]]
 * [[Mobile Framework|Mobile-Framework]]
 * [[Additional Concepts|Additional]]
   * [[Networking|Additional#Networking]]
