@@ -33,6 +33,7 @@
 * [[Clients|Clients]]
   * [[Command-Line|Command-Line]]
   * [[React Native SDK|React-Native]]
+  * [[JS SDK/API|Javascript]]
 * [[Mobile Framework|Mobile-Framework]]
 * [[Additional Concepts|Additional]]
   * [[Networking|Additional#Networking]]
