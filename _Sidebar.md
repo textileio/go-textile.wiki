@@ -41,4 +41,4 @@
 * [[Glossary|Glossary]]
 * [[Legal|Legal]]
   * [[Privacy Policy|Privacy]]
-  * [[Terms of Service|Terms]]
+  * [[Terms of Service|Terms-of-Service]]
