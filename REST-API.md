@@ -160,7 +160,7 @@ Gets a thread comment by block ID
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | comment | [pb.Comment](#pb.comment) |
+| 200 | comment | [pb.Comment](#pbcomment) |
 | 400 | Bad Request | string |
 
 ### /blocks/{id}/comments
@@ -184,7 +184,7 @@ Lists comments on a thread block
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | comments | [pb.CommentList](#pb.commentlist) |
+| 200 | comments | [pb.CommentList](#pbcommentlist) |
 | 500 | Internal Server Error | string |
 
 #### POST
@@ -207,7 +207,7 @@ Adds a comment to a thread block
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 | comment | [pb.Comment](#pb.comment) |
+| 201 | comment | [pb.Comment](#pbcomment) |
 | 400 | Bad Request | string |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
@@ -233,7 +233,7 @@ Gets a thread like by block ID
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | like | [pb.Like](#pb.like) |
+| 200 | like | [pb.Like](#pblike) |
 | 400 | Bad Request | string |
 
 ### /blocks/{id}/likes
@@ -257,7 +257,7 @@ Lists likes on a thread block
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | likes | [pb.LikeList](#pb.likelist) |
+| 200 | likes | [pb.LikeList](#pblikelist) |
 | 500 | Internal Server Error | string |
 
 #### POST
@@ -279,7 +279,7 @@ Adds a like to a thread block
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 | like | [pb.Like](#pb.like) |
+| 201 | like | [pb.Like](#pblike) |
 | 400 | Bad Request | string |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
@@ -300,7 +300,7 @@ who offer pinning, backup, and inbox services
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | cafe sessions | [pb.CafeSessions](#pb.cafesessions) |
+| 200 | cafe sessions | [pb.CafeSessions](#pbcafesessions) |
 | 500 | Internal Server Error | string |
 
 #### POST
@@ -325,7 +325,7 @@ Cafe
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 | cafe session | [pb.CafeSession](#pb.cafesession) |
+| 201 | cafe session | [pb.CafeSession](#pbcafesession) |
 | 400 | Bad Request | string |
 | 500 | Internal Server Error | string |
 
@@ -373,7 +373,7 @@ who offer pinning, backup, and inbox services
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | cafe session | [pb.CafeSession](#pb.cafesession) |
+| 200 | cafe session | [pb.CafeSession](#pbcafesession) |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
 
@@ -629,7 +629,7 @@ Newer annotations may have already been listed in the case as well.
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | feed | [pb.FeedItemList](#pb.feeditemlist) |
+| 200 | feed | [pb.FeedItemList](#pbfeeditemlist) |
 | 400 | Bad Request | string |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
@@ -656,7 +656,7 @@ Paginates thread files. If thread id not provided, paginate all files. Specify
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | files | [pb.FilesList](#pb.fileslist) |
+| 200 | files | [pb.FilesList](#pbfileslist) |
 | 400 | Bad Request | string |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
@@ -682,7 +682,7 @@ Gets a thread file by block ID
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | file | [pb.Files](#pb.files) |
+| 200 | file | [pb.Files](#pbfiles) |
 | 400 | Bad Request | string |
 
 ### /invites
@@ -946,7 +946,7 @@ Paginates thread messages
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | messages | [pb.TextList](#pb.textlist) |
+| 200 | messages | [pb.TextList](#pbtextlist) |
 | 400 | Bad Request | string |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
@@ -972,7 +972,7 @@ Gets a thread message by block ID
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | message | [pb.Text](#pb.text) |
+| 200 | message | [pb.Text](#pbtext) |
 | 400 | Bad Request | string |
 
 ### /mills/blob
@@ -1373,7 +1373,7 @@ Adds or updates a thread directly, usually from a backup
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| thread | body | thread | Yes | [pb.Thread](#pb.thread) |
+| thread | body | thread | Yes | [pb.Thread](#pbthread) |
 
 ##### Responses
 
@@ -1432,7 +1432,7 @@ Adds a message to a thread
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | message | [pb.Text](#pb.text) |
+| 200 | message | [pb.Text](#pbtext) |
 | 400 | Bad Request | string |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
@@ -1710,7 +1710,7 @@ Check validity of existing cafe access token
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | access | string |  | No |
-| cafe | [pb.Cafe](#pb.cafe) |  | No |
+| cafe | [pb.Cafe](#pbcafe) |  | No |
 | exp | string |  | No |
 | id | string |  | No |
 | refresh | string |  | No |
@@ -1722,7 +1722,7 @@ Check validity of existing cafe access token
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| values | [ [pb.CafeSession](#pb.cafesession) ] |  | No |
+| values | [ [pb.CafeSession](#pbcafesession) ] |  | No |
 
 #### pb.Comment
 
@@ -1733,14 +1733,14 @@ Check validity of existing cafe access token
 | body | string |  | No |
 | date | string |  | No |
 | id | string |  | No |
-| target | [pb.FeedItem](#pb.feeditem) |  | No |
+| target | [pb.FeedItem](#pbfeeditem) |  | No |
 | username | string |  | No |
 
 #### pb.CommentList
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| items | [ [pb.Comment](#pb.comment) ] |  | No |
+| items | [ [pb.Comment](#pbcomment) ] |  | No |
 
 #### pb.FeedItem
 
@@ -1755,14 +1755,14 @@ Check validity of existing cafe access token
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | count | integer |  | No |
-| items | [ [pb.FeedItem](#pb.feeditem) ] |  | No |
+| items | [ [pb.FeedItem](#pbfeeditem) ] |  | No |
 | next | string |  | No |
 
 #### pb.File
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| file | [pb.FileIndex](#pb.fileindex) |  | No |
+| file | [pb.FileIndex](#pbfileindex) |  | No |
 | index | integer |  | No |
 | links | object |  | No |
 
@@ -1791,10 +1791,10 @@ Check validity of existing cafe access token
 | avatar | string |  | No |
 | block | string |  | No |
 | caption | string |  | No |
-| comments | [ [pb.Comment](#pb.comment) ] |  | No |
+| comments | [ [pb.Comment](#pbcomment) ] |  | No |
 | date | string |  | No |
-| files | [ [pb.File](#pb.file) ] |  | No |
-| likes | [ [pb.Like](#pb.like) ] |  | No |
+| files | [ [pb.File](#pbfile) ] |  | No |
+| likes | [ [pb.Like](#pblike) ] |  | No |
 | target | string |  | No |
 | threads | [ string ] |  | No |
 | username | string |  | No |
@@ -1803,7 +1803,7 @@ Check validity of existing cafe access token
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| items | [ [pb.Files](#pb.files) ] |  | No |
+| items | [ [pb.Files](#pbfiles) ] |  | No |
 
 #### pb.Like
 
@@ -1813,14 +1813,14 @@ Check validity of existing cafe access token
 | avatar | string |  | No |
 | date | string |  | No |
 | id | string |  | No |
-| target | [pb.FeedItem](#pb.feeditem) |  | No |
+| target | [pb.FeedItem](#pbfeeditem) |  | No |
 | username | string |  | No |
 
 #### pb.LikeList
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| items | [ [pb.Like](#pb.like) ] |  | No |
+| items | [ [pb.Like](#pblike) ] |  | No |
 
 #### pb.Text
 
@@ -1830,16 +1830,16 @@ Check validity of existing cafe access token
 | avatar | string |  | No |
 | block | string |  | No |
 | body | string |  | No |
-| comments | [ [pb.Comment](#pb.comment) ] |  | No |
+| comments | [ [pb.Comment](#pbcomment) ] |  | No |
 | date | string |  | No |
-| likes | [ [pb.Like](#pb.like) ] |  | No |
+| likes | [ [pb.Like](#pblike) ] |  | No |
 | username | string |  | No |
 
 #### pb.TextList
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| items | [ [pb.Text](#pb.text) ] |  | No |
+| items | [ [pb.Text](#pbtext) ] |  | No |
 
 #### pb.Thread
 
