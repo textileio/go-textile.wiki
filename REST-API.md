@@ -1,6 +1,11 @@
 Textile provides access to the underlying Textile node via a comprehensive REST API. Currently, we are on version `0.0` of the API. By default, the API runs on `http://127.0.0.1:40600/api/v0`, and provides access to all necessary Textile functionality. Note that the API is not secure, and should _not_ generally be exposed to the wider Internet. These endpoints are for administration and peer operation only. For a 'safer' API to expose to the outside, you may want to allow access to your peer's [[Secure Gateway|Secure-Gateway]] instead/also. The following is a regularly updated listing of the available API endpoints. For an update-to-date, local API reference with additional (very nice) functionality, see your local peer's [docs API endpoint](http://127.0.0.1:40600/docs/index.html) by viewing `http://127.0.0.1:40600/docs/index.html` (substitute whatever port you are running it on if different from default) in your browser. The local 'live' version of the API provides useful tools to 'try out' the API, better viewing and code syntax, and is much easier to explore and understand.
 
-# REST Endpoints
+# Textile Node API
+Textile Node Local REST API Documentation
+
+## Version: 0
+
+**License:** [MIT License](https://github.com/textileio/textile-go/blob/master/LICENSE)
 
 ### /account/address
 
@@ -40,7 +45,7 @@ Shows all known account peers
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | backup stream | [ integer ] |
+| 200 | results stream | [pb.QueryResult](#pb.queryresult) |
 | 400 | Bad Request | string |
 | 500 | Internal Server Error | string |
 
@@ -59,7 +64,7 @@ Shows all known account peers
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | peers | [ [core.ContactInfo](#corecontactinfo) ] |
+| 200 | peers | [pb.ContactList](#pb.contactlist) |
 | 400 | Bad Request | string |
 
 ### /blocks
@@ -86,7 +91,7 @@ traversing the hash tree.
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | blocks | [ [core.BlockInfo](#coreblockinfo) ] |
+| 200 | blocks | [pb.BlockList](#pb.blocklist) |
 | 400 | Bad Request | string |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
@@ -112,7 +117,7 @@ Removes a thread block by ID
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 | block | [core.BlockInfo](#coreblockinfo) |
+| 201 | block | [pb.Block](#pb.block) |
 | 400 | Bad Request | string |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
@@ -136,7 +141,7 @@ Gets a thread block by ID
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | block | [core.BlockInfo](#coreblockinfo) |
+| 200 | block | [pb.Block](#pb.block) |
 | 404 | Not Found | string |
 
 ### /blocks/{id}/comment
@@ -160,7 +165,7 @@ Gets a thread comment by block ID
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | comment | [pb.Comment](#pbcomment) |
+| 200 | comment | [pb.Comment](#pb.comment) |
 | 400 | Bad Request | string |
 
 ### /blocks/{id}/comments
@@ -184,7 +189,7 @@ Lists comments on a thread block
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | comments | [pb.CommentList](#pbcommentlist) |
+| 200 | comments | [pb.CommentList](#pb.commentlist) |
 | 500 | Internal Server Error | string |
 
 #### POST
@@ -207,7 +212,7 @@ Adds a comment to a thread block
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 | comment | [pb.Comment](#pbcomment) |
+| 201 | comment | [pb.Comment](#pb.comment) |
 | 400 | Bad Request | string |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
@@ -233,7 +238,7 @@ Gets a thread like by block ID
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | like | [pb.Like](#pblike) |
+| 200 | like | [pb.Like](#pb.like) |
 | 400 | Bad Request | string |
 
 ### /blocks/{id}/likes
@@ -257,7 +262,7 @@ Lists likes on a thread block
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | likes | [pb.LikeList](#pblikelist) |
+| 200 | likes | [pb.LikeList](#pb.likelist) |
 | 500 | Internal Server Error | string |
 
 #### POST
@@ -279,7 +284,7 @@ Adds a like to a thread block
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 | like | [pb.Like](#pblike) |
+| 201 | like | [pb.Like](#pb.like) |
 | 400 | Bad Request | string |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
@@ -300,7 +305,7 @@ who offer pinning, backup, and inbox services
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | cafe sessions | [pb.CafeSessions](#pbcafesessions) |
+| 200 | cafe sessions | [pb.CafeSessionList](#pb.cafesessionlist) |
 | 500 | Internal Server Error | string |
 
 #### POST
@@ -325,7 +330,7 @@ Cafe
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 | cafe session | [pb.CafeSession](#pbcafesession) |
+| 201 | cafe session | [pb.CafeSession](#pb.cafesession) |
 | 400 | Bad Request | string |
 | 500 | Internal Server Error | string |
 
@@ -373,7 +378,7 @@ who offer pinning, backup, and inbox services
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | cafe session | [pb.CafeSession](#pbcafesession) |
+| 200 | cafe session | [pb.CafeSession](#pb.cafesession) |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
 
@@ -494,7 +499,7 @@ Lists all, or thread-based, contacts.
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | contacts | [ [core.ContactInfo](#corecontactinfo) ] |
+| 200 | contacts | [pb.ContactList](#pb.contactlist) |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
 
@@ -542,7 +547,7 @@ Gets information about a known contact
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | contacts | [core.ContactInfo](#corecontactinfo) |
+| 200 | contact | [pb.Contact](#pb.contact) |
 | 404 | Not Found | string |
 
 #### PUT
@@ -561,7 +566,7 @@ of the search are before adding!
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
 | id | path | contact id | Yes | string |
-| contact | body | contact | Yes | [repo.Contact](#repo.contact) |
+| contact | body | contact | Yes | [pb.Contact](#pb.contact) |
 
 ##### Responses
 
@@ -591,7 +596,7 @@ Search for contacts known locally and on the network
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | contact stream | [mill.Json](#mill.json) |
+| 200 | results stream | [pb.QueryResult](#pb.queryresult) |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
 
@@ -629,7 +634,7 @@ Newer annotations may have already been listed in the case as well.
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | feed | [pb.FeedItemList](#pbfeeditemlist) |
+| 200 | feed | [pb.FeedItemList](#pb.feeditemlist) |
 | 400 | Bad Request | string |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
@@ -656,7 +661,7 @@ Paginates thread files. If thread id not provided, paginate all files. Specify
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | files | [pb.FilesList](#pbfileslist) |
+| 200 | files | [pb.FilesList](#pb.fileslist) |
 | 400 | Bad Request | string |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
@@ -682,7 +687,7 @@ Gets a thread file by block ID
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | file | [pb.Files](#pbfiles) |
+| 200 | file | [pb.Files](#pb.files) |
 | 400 | Bad Request | string |
 
 ### /invites
@@ -700,7 +705,7 @@ Lists all pending thread invites
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | invites | [ [core.ThreadInviteInfo](#corethreadinviteinfo) ] |
+| 200 | invites | [pb.InviteViewList](#pb.inviteviewlist) |
 
 #### POST
 ##### Summary:
@@ -721,7 +726,7 @@ Creates a direct peer-to-peer or external invite to a thread
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 | invite | [core.InviteInfo](#coreinviteinfo) |
+| 201 | invite | [pb.NewInvite](#pb.newinvite) |
 | 400 | Bad Request | string |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
@@ -749,7 +754,7 @@ with an external invite
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 | join block | [core.BlockInfo](#coreblockinfo) |
+| 201 | join block | [pb.Block](#pb.block) |
 | 400 | Bad Request | string |
 | 409 | Conflict | string |
 | 500 | Internal Server Error | string |
@@ -895,7 +900,7 @@ Shows file keys under the given target from an add
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | keys | [core.Keys](#corekeys) |
+| 200 | keys | [pb.Keys](#pb.keys) |
 | 400 | Bad Request | string |
 
 ### /logs/{subsystem}
@@ -921,7 +926,7 @@ piggyback on the IPFS event logs
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | subsystems | [core.SubsystemInfo](#coresubsysteminfo) |
+| 200 | subsystems | [core.SubsystemInfo](#core.subsysteminfo) |
 | 400 | Bad Request | string |
 | 500 | Internal Server Error | string |
 
@@ -946,7 +951,7 @@ Paginates thread messages
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | messages | [pb.TextList](#pbtextlist) |
+| 200 | messages | [pb.TextList](#pb.textlist) |
 | 400 | Bad Request | string |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
@@ -972,7 +977,7 @@ Gets a thread message by block ID
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | message | [pb.Text](#pbtext) |
+| 200 | message | [pb.Text](#pb.text) |
 | 400 | Bad Request | string |
 
 ### /mills/blob
@@ -998,7 +1003,7 @@ and returns a file object
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 | file | [repo.File](#repo.file) |
+| 201 | file | [pb.FileIndex](#pb.fileindex) |
 | 400 | Bad Request | string |
 | 500 | Internal Server Error | string |
 
@@ -1025,7 +1030,7 @@ before adding to IPFS, and returns a file object
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 | file | [repo.File](#repo.file) |
+| 201 | file | [pb.FileIndex](#pb.fileindex) |
 | 400 | Bad Request | string |
 | 500 | Internal Server Error | string |
 
@@ -1052,7 +1057,7 @@ before adding to IPFS, and returns a file object
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 | file | [repo.File](#repo.file) |
+| 201 | file | [pb.FileIndex](#pb.fileindex) |
 | 400 | Bad Request | string |
 | 500 | Internal Server Error | string |
 
@@ -1079,7 +1084,7 @@ optionally encrypts the output before adding to IPFS, and returns a file object
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 | file | [repo.File](#repo.file) |
+| 201 | file | [pb.FileIndex](#pb.fileindex) |
 | 400 | Bad Request | string |
 | 500 | Internal Server Error | string |
 
@@ -1098,13 +1103,13 @@ Takes a JSON-based Schema, validates it, adds it to IPFS, and returns a file obj
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| schema | body | schema | Yes | [schema.Node](#schema.node) |
+| schema | body | schema | Yes | [pb.Node](#pb.node) |
 
 ##### Responses
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 | file | [repo.File](#repo.file) |
+| 201 | file | [pb.FileIndex](#pb.fileindex) |
 | 400 | Bad Request | string |
 
 ### /notifications
@@ -1122,7 +1127,7 @@ Lists all notifications generated by thread and account activity.
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | notifications | [ [core.NotificationInfo](#corenotificationinfo) ] |
+| 200 | notifications | [pb.NotificationList](#pb.notificationlist) |
 
 ### /notifications/{id}/read
 
@@ -1188,7 +1193,7 @@ Gets the local node's public profile
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Contact info | [repo.Contact](#repo.contact) |
+| 200 | contact | [pb.Contact](#pb.contact) |
 | 400 | Bad Request | string |
 
 ### /profile/avatar
@@ -1265,7 +1270,7 @@ JOIN, ANNOUNCE, LEAVE, MESSAGE, FILES, COMMENT, LIKE, MERGE, IGNORE, FLAG
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | stream of updates | [core.ThreadUpdate](#corethreadupdate) |
+| 200 | stream of updates | [pb.FeedItem](#pb.feeditem) |
 | 500 | Internal Server Error | string |
 
 ### /threads
@@ -1277,13 +1282,13 @@ Lists info on all threads
 
 ##### Description:
 
-Lists all local threads, returning an array of ThreadInfo objects
+Lists all local threads, returning a ThreadList object
 
 ##### Responses
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | threads | [ [core.ThreadInfo](#corethreadinfo) ] |
+| 200 | threads | [pb.ThreadList](#pb.threadlist) |
 | 400 | Bad Request | string |
 | 500 | Internal Server Error | string |
 
@@ -1295,7 +1300,7 @@ Adds and joins a new thread
 ##### Description:
 
 Adds a new Thread with given name, type, and sharing and members options, returning
-a ThreadInfo object
+a Thread object
 
 ##### Parameters
 
@@ -1308,7 +1313,7 @@ a ThreadInfo object
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 | thread | [core.ThreadInfo](#corethreadinfo) |
+| 201 | thread | [pb.Thread](#pb.thread) |
 | 400 | Bad Request | string |
 | 500 | Internal Server Error | string |
 
@@ -1356,7 +1361,7 @@ Gets and displays info about a thread
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | thread | [core.ThreadInfo](#corethreadinfo) |
+| 200 | thread | [pb.Thread](#pb.thread) |
 | 400 | Bad Request | string |
 | 500 | Internal Server Error | string |
 
@@ -1373,7 +1378,7 @@ Adds or updates a thread directly, usually from a backup
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| thread | body | thread | Yes | [pb.Thread](#pbthread) |
+| thread | body | thread | Yes | [pb.Thread](#pb.thread) |
 
 ##### Responses
 
@@ -1399,14 +1404,14 @@ also be used as input.
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| dir | body | milled dir (output from mill endpoint) | Yes | [core.Directory](#coredirectory) |
+| dir | body | milled dir (output from mill endpoint) | Yes | [pb.Directory](#pb.directory) |
 | X-Textile-Opts | header | caption: Caption to add to file(s) | No | string |
 
 ##### Responses
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 201 | block | [core.BlockInfo](#coreblockinfo) |
+| 201 | file | [pb.Files](#pb.files) |
 | 400 | Bad Request | string |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
@@ -1432,7 +1437,7 @@ Adds a message to a thread
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | message | [pb.Text](#pbtext) |
+| 200 | message | [pb.Text](#pb.text) |
 | 400 | Bad Request | string |
 | 404 | Not Found | string |
 | 500 | Internal Server Error | string |
@@ -1458,7 +1463,7 @@ Lists all peers in a thread, optionally listing peers in the default thread
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | contacts | [ [core.ContactInfo](#corecontactinfo) ] |
+| 200 | contacts | [pb.ContactList](#pb.contactlist) |
 | 404 | Not Found | string |
 
 ### /tokens
@@ -1556,113 +1561,11 @@ Check validity of existing cafe access token
 ### Models
 
 
-#### core.BlockInfo
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| author_id | string |  | No |
-| avatar | string |  | No |
-| body | string |  | No |
-| date | string |  | No |
-| id | string |  | No |
-| parents | [ string ] |  | No |
-| target | string |  | No |
-| thread_id | string |  | No |
-| type | string |  | No |
-| username | string |  | No |
-
-#### core.ContactInfo
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| address | string |  | No |
-| avatar | string |  | No |
-| created | string |  | No |
-| id | string |  | No |
-| inboxes | [ [repo.Cafe](#repo.cafe) ] |  | No |
-| thread_ids | [ string ] |  | No |
-| updated | string |  | No |
-| username | string |  | No |
-
-#### core.Directory
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| core.Directory | object |  |  |
-
-#### core.InviteInfo
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| core.InviteInfo | object |  |  |
-
-#### core.Keys
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| core.Keys | object |  |  |
-
-#### core.NotificationInfo
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| actor_id | string |  | No |
-| avatar | string |  | No |
-| block_id | string |  | No |
-| body | string |  | No |
-| date | string |  | No |
-| id | string |  | No |
-| read | boolean |  | No |
-| subject | string |  | No |
-| subject_id | string |  | No |
-| target | string |  | No |
-| type | string |  | No |
-| username | string |  | No |
-
 #### core.SubsystemInfo
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | core.SubsystemInfo | object |  |  |
-
-#### core.ThreadInfo
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| block_cnt | integer |  | No |
-| file_cnt | integer |  | No |
-| head | [core.BlockInfo](#coreblockinfo) |  | No |
-| id | string |  | No |
-| initiator | string |  | No |
-| key | string |  | No |
-| members | [ string ] |  | No |
-| name | string |  | No |
-| peer_cnt | integer |  | No |
-| schema | [schema.Node](#schema.node) |  | No |
-| schema_id | string |  | No |
-| sharing | string |  | No |
-| state | string |  | No |
-| type | string |  | No |
-
-#### core.ThreadInviteInfo
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| avatar | string |  | No |
-| date | string |  | No |
-| id | string |  | No |
-| name | string |  | No |
-| username | string |  | No |
-
-#### core.ThreadUpdate
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| block | [core.BlockInfo](#coreblockinfo) |  | No |
-| info | object |  | No |
-| thread_id | string |  | No |
-| thread_key | string |  | No |
-| thread_name | string |  | No |
 
 #### ipfs.ConnInfos
 
@@ -1693,6 +1596,26 @@ Check validity of existing cafe access token
 | ---- | ---- | ----------- | -------- |
 | mill.Json | object |  |  |
 
+#### pb.Block
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| author | string |  | No |
+| body | string |  | No |
+| date | string |  | No |
+| id | string |  | No |
+| parents | [ string ] |  | No |
+| target | string |  | No |
+| thread | string |  | No |
+| type | integer |  | No |
+| user | [pb.User](#pb.user) | view info | No |
+
+#### pb.BlockList
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| items | [ [pb.Block](#pb.block) ] |  | No |
+
 #### pb.Cafe
 
 | Name | Type | Description | Required |
@@ -1710,7 +1633,7 @@ Check validity of existing cafe access token
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | access | string |  | No |
-| cafe | [pb.Cafe](#pbcafe) |  | No |
+| cafe | [pb.Cafe](#pb.cafe) |  | No |
 | exp | string |  | No |
 | id | string |  | No |
 | refresh | string |  | No |
@@ -1718,29 +1641,52 @@ Check validity of existing cafe access token
 | subject | string |  | No |
 | type | string |  | No |
 
-#### pb.CafeSessions
+#### pb.CafeSessionList
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| values | [ [pb.CafeSession](#pbcafesession) ] |  | No |
+| items | [ [pb.CafeSession](#pb.cafesession) ] |  | No |
 
 #### pb.Comment
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| author | string |  | No |
-| avatar | string |  | No |
 | body | string |  | No |
 | date | string |  | No |
 | id | string |  | No |
-| target | [pb.FeedItem](#pbfeeditem) |  | No |
-| username | string |  | No |
+| target | [pb.FeedItem](#pb.feeditem) |  | No |
+| user | [pb.User](#pb.user) |  | No |
 
 #### pb.CommentList
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| items | [ [pb.Comment](#pbcomment) ] |  | No |
+| items | [ [pb.Comment](#pb.comment) ] |  | No |
+
+#### pb.Contact
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| address | string |  | No |
+| avatar | string |  | No |
+| created | string |  | No |
+| id | string |  | No |
+| inboxes | [ [pb.Cafe](#pb.cafe) ] |  | No |
+| threads | [ string ] | view info | No |
+| updated | string |  | No |
+| username | string |  | No |
+
+#### pb.ContactList
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| items | [ [pb.Contact](#pb.contact) ] |  | No |
+
+#### pb.Directory
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| files | object |  | No |
 
 #### pb.FeedItem
 
@@ -1755,14 +1701,14 @@ Check validity of existing cafe access token
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | count | integer |  | No |
-| items | [ [pb.FeedItem](#pbfeeditem) ] |  | No |
+| items | [ [pb.FeedItem](#pb.feeditem) ] |  | No |
 | next | string |  | No |
 
 #### pb.File
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| file | [pb.FileIndex](#pbfileindex) |  | No |
+| file | [pb.FileIndex](#pb.fileindex) |  | No |
 | index | integer |  | No |
 | links | object |  | No |
 
@@ -1787,122 +1733,71 @@ Check validity of existing cafe access token
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| author | string |  | No |
-| avatar | string |  | No |
 | block | string |  | No |
 | caption | string |  | No |
-| comments | [ [pb.Comment](#pbcomment) ] |  | No |
+| comments | [ [pb.Comment](#pb.comment) ] |  | No |
 | date | string |  | No |
-| files | [ [pb.File](#pbfile) ] |  | No |
-| likes | [ [pb.Like](#pblike) ] |  | No |
+| files | [ [pb.File](#pb.file) ] |  | No |
+| likes | [ [pb.Like](#pb.like) ] |  | No |
 | target | string |  | No |
 | threads | [ string ] |  | No |
-| username | string |  | No |
+| user | [pb.User](#pb.user) |  | No |
 
 #### pb.FilesList
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| items | [ [pb.Files](#pbfiles) ] |  | No |
+| items | [ [pb.Files](#pb.files) ] |  | No |
+
+#### pb.InviteView
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| date | string |  | No |
+| id | string |  | No |
+| inviter | [pb.User](#pb.user) |  | No |
+| name | string |  | No |
+
+#### pb.InviteViewList
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| items | [ [pb.InviteView](#pb.inviteview) ] |  | No |
+
+#### pb.Keys
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| files | object |  | No |
 
 #### pb.Like
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| author | string |  | No |
-| avatar | string |  | No |
 | date | string |  | No |
 | id | string |  | No |
-| target | [pb.FeedItem](#pbfeeditem) |  | No |
-| username | string |  | No |
+| target | [pb.FeedItem](#pb.feeditem) |  | No |
+| user | [pb.User](#pb.user) |  | No |
 
 #### pb.LikeList
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| items | [ [pb.Like](#pblike) ] |  | No |
+| items | [ [pb.Like](#pb.like) ] |  | No |
 
-#### pb.Text
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| author | string |  | No |
-| avatar | string |  | No |
-| block | string |  | No |
-| body | string |  | No |
-| comments | [ [pb.Comment](#pbcomment) ] |  | No |
-| date | string |  | No |
-| likes | [ [pb.Like](#pblike) ] |  | No |
-| username | string |  | No |
-
-#### pb.TextList
+#### pb.NewInvite
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| items | [ [pb.Text](#pbtext) ] |  | No |
-
-#### pb.Thread
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| head | string |  | No |
 | id | string |  | No |
-| initiator | string |  | No |
+| inviter | string |  | No |
 | key | string |  | No |
-| members | [ string ] |  | No |
-| name | string |  | No |
-| schema | string |  | No |
-| sharing | integer |  | No |
-| sk | [ integer ] |  | No |
-| state | integer |  | No |
-| type | integer |  | No |
 
-#### repo.Cafe
+#### pb.Node
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| address | string |  | No |
-| api | string |  | No |
-| node | string |  | No |
-| peer | string |  | No |
-| protocol | string |  | No |
-| swarm | [ string ] |  | No |
-| url | string |  | No |
-
-#### repo.Contact
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| address | string |  | No |
-| avatar | string |  | No |
-| created | string |  | No |
-| id | string |  | No |
-| inboxes | [ [repo.Cafe](#repo.cafe) ] |  | No |
-| updated | string |  | No |
-| username | string |  | No |
-
-#### repo.File
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| added | string |  | No |
-| checksum | string |  | No |
-| hash | string |  | No |
-| key | string |  | No |
-| media | string |  | No |
-| meta | object |  | No |
-| mill | string |  | No |
-| name | string |  | No |
-| opts | string |  | No |
-| size | integer |  | No |
-| source | string |  | No |
-| targets | [ string ] |  | No |
-
-#### schema.Node
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| json_schema | object |  | No |
+| json_schema | string |  | No |
 | links | object |  | No |
 | mill | string |  | No |
 | name | string |  | No |
@@ -1910,6 +1805,87 @@ Check validity of existing cafe access token
 | pin | boolean |  | No |
 | plaintext | boolean |  | No |
 
+#### pb.Notification
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| actor | string |  | No |
+| block | string |  | No |
+| body | string |  | No |
+| date | string |  | No |
+| id | string |  | No |
+| read | boolean |  | No |
+| subject | string |  | No |
+| subject_desc | string |  | No |
+| target | string |  | No |
+| type | integer |  | No |
+| user | [pb.User](#pb.user) | view info | No |
+
+#### pb.NotificationList
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| items | [ [pb.Notification](#pb.notification) ] |  | No |
+
+#### pb.QueryResult
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| date | string |  | No |
+| id | string |  | No |
+| local | boolean |  | No |
+| value | string |  | No |
+
+#### pb.Text
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| block | string |  | No |
+| body | string |  | No |
+| comments | [ [pb.Comment](#pb.comment) ] |  | No |
+| date | string |  | No |
+| likes | [ [pb.Like](#pb.like) ] |  | No |
+| user | [pb.User](#pb.user) |  | No |
+
+#### pb.TextList
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| items | [ [pb.Text](#pb.text) ] |  | No |
+
+#### pb.Thread
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| block_count | integer |  | No |
+| head | string |  | No |
+| head_block | [pb.Block](#pb.block) | view info | No |
+| id | string |  | No |
+| initiator | string |  | No |
+| key | string |  | No |
+| members | [ string ] |  | No |
+| name | string |  | No |
+| peer_count | integer |  | No |
+| schema | string |  | No |
+| schema_node | [pb.Node](#pb.node) |  | No |
+| sharing | integer |  | No |
+| sk | [ integer ] |  | No |
+| state | integer |  | No |
+| type | integer |  | No |
+
+#### pb.ThreadList
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| items | [ [pb.Thread](#pb.thread) ] |  | No |
+
+#### pb.User
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| address | string |  | No |
+| avatar | string |  | No |
+| name | string |  | No |
 
 ------
 
