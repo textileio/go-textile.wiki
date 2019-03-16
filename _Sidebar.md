@@ -12,7 +12,7 @@
 * Concepts
   * [[Wallet|Wallet]]
     * [[Accounts|Wallet#accounts]]
-    * [[Backup & Recovery|Recovery]]
+    * [[Backup & Recovery (TODO)|Recovery]]
   * [[Contacts|Contacts]]
     * [[Peers|Peers]]
   * [[Threads|Threads]]
