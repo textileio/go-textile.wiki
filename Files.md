@@ -1,12 +1,10 @@
 In addition to [[Messages|Messages]] and the various [[Thread|Threads]] annotation [[blocks|Blocks]], Textile supports adding arbitrary files/data to Threads via the `Files` block. Files can (currently) range from raw data blobs, to images, to JSON documents.
 
-The actual file/directory is build into an IPLD DAG structure and referenced by the `Files` block. That is to say, the files data is not help "on-chain".
+The actual file/directory is build into an [IPLD](https://ipld.io/) Merkle DAG structure (similar to a [Merkle Tree](https://en.wikipedia.org/wiki/Merkle_tree)) and referenced by the `Files` block. That is to say, the files data is not kept "on-chain".
 
-Additionally, the resultant files DAG must conform to the Thread's [[Schema|Schemas]]. Schemas are used to indicate how the raw input data is to be handled, or _milled_ ((see [[Mills|Schemas#Mills]])), in Textile speak. For example, you can leverage the [image/resize](https://github.com/textileio/go-textile/wiki/Schemas#endpoints) _mill_ to resize and encrypt an image. Using a schema, you can design complex file and directory structures for your Threads.
+The resultant DAG must conform to the Thread's [[Schema|Schemas]]. Schemas are used to indicate how the raw input data is to be transformed, or in Textile speak, _milled_ ((see [[Mills|Schemas#Mills]])). For example, you can leverage the [image/resize](https://github.com/textileio/go-textile/wiki/Schemas#endpoints) _mill_ to resize and encrypt an image. Using a schema, you can design complex file and directory structures for your Threads.
 
-A `File` object itself has two components:
-
-* A local index
+In addition to the transformed bytes, a mill will produce a file _index_ object:
 
 | Key  | Type | Desc |
 | ---- | ---- | ---- |
@@ -22,11 +20,5 @@ A `File` object itself has two components:
 | `added` | datetime | The datetime the file was added to the thread |
 | `meta` | JSON | Additional metadata |
 
-* The actual data
-
-To-do.
-
-The data model is represented by the table below.
-
-#### Model
+A file's index is what most applications will actually interact with. These indexes are also used internally by various components. For example, because good encryption is not deterministic, an input's checksum is used to de-duplicate encrypted data.
 
