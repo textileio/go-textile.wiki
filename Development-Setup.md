@@ -11,13 +11,13 @@ go get -u github.com/whyrusleeping/gx
 go get -u github.com/whyrusleeping/gx-go
 ```
 
-# Installing `textile-go`
+# Installing `go-textile`
 
 This part is easy! Just grab the package from our [GitHub repo](https://github.com/textileio/textile-go) and get installing:
 
 ```
-go get github.com/textileio/textile-go
-cd ~/go/src/github.com/textileio/textile-go/
+go get github.com/textileio/go-textile
+cd ~/go/src/github.com/textileio/go-textile/
 make setup
 ```
 
