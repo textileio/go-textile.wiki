@@ -13,6 +13,8 @@
   * [[Wallet|Wallet]]
     * [[Accounts|Wallet#accounts]]
     * [[Backup & Recovery|Recovery]]
+  * [[Contacts|Contacts]]
+    * [[Peers|Peers]]
   * [[Threads|Threads]]
     * [[Conflict Resolution|Threads#conflict-avoidanceresolution]]
     * [[Thread Types|Threads#threadtypes]]
@@ -39,7 +41,7 @@
   * [[Networking|Additional#Networking]]
   * [[Security|Additional#Security]]
 * [[Glossary|Glossary]]
-* [[Legal|Legal]]
+* Legal
   * [[Privacy Policy|Privacy-Policy]]
   * [[Terms of Service|Terms-of-Service]]
   * [[Code of Conduct|Contributor-Covenant-Code-of-Conduct]]
