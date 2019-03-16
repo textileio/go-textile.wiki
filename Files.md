@@ -20,5 +20,5 @@ In addition to the transformed bytes, a mill will produce a file _index_ object:
 | `added` | datetime | The datetime the file was added to the thread |
 | `meta` | JSON | Additional metadata |
 
-A file's index is what most applications will actually interact with. These indexes are also used internally by various components. For example, because good encryption is not deterministic, an input's checksum is used to de-duplicate encrypted data.
+File indexes are what most applications will interact with. They are the objects listed by the Files API. These indexes are also used internally by various components. For example, because good encryption is not deterministic, an input's checksum is used to de-duplicate encrypted data.
 
