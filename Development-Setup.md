@@ -1,4 +1,4 @@
-If you are interested in developing with Textile, you'll need to setup a Go development environment. This is easier than ever to get going, and just requires a few developer tools and some initial build steps. If you already have a development environment setup (or are using a [pre-compiled binary](https://github.com/textileio/textile-go/releases)), you can probably just skip to the [[Quick-Start]] guide, or even to more advanced topics like running in [[Cafe Mode|Run-Cafe]].
+If you are interested in developing with Textile, you'll need to setup a Go development environment. This is easier than ever to get going, and just requires a few developer tools and some initial build steps. If you already have a development environment setup (or are using a [pre-compiled binary](https://github.com/textileio/go-textile/releases)), you can probably just skip to the [[Quick-Start]] guide, or even to more advanced topics like running in [[Cafe Mode|Run-Cafe]].
 
 First, you'll need [Go installed](https://golang.org/doc/install). Some of our developer tools assume you have a pretty recent version (we're currently on `go1.11`), so just be aware. While you're at it, make sure your Go environment variables are setup (they should be by default). You might need to set `GOROOT` and `GOPATH` and update your `PATH` to reflect where your go binary is installed. Here are [some good instructions](https://blog.learngoprogramming.com/what-are-goroot-and-gopath-1231b084723f) on getting this all setup.
 
@@ -13,7 +13,7 @@ go get -u github.com/whyrusleeping/gx-go
 
 # Installing `go-textile`
 
-This part is easy! Just grab the package from our [GitHub repo](https://github.com/textileio/textile-go) and get installing:
+This part is easy! Just grab the package from our [GitHub repo](https://github.com/textileio/go-textile) and get installing:
 
 ```
 go get github.com/textileio/go-textile
