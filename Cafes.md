@@ -10,7 +10,11 @@ The primary function of a Cafe is provide a recovery mechanism for its _clients_
 
 ## Offline Inbox-ing
 
-Very often, a peer is not online or is otherwise unreachable and therefore unable to receive a message (usually a (Thread)[https://github.com/textileio/go-textile/wiki/Threads] update message). In this failed state, the sender can send the message to the recipient's always-online Cafe(s), ensuring that the message is delivered when they come back online. In practice, this means that Cafe "inbox" addresses are attached to Textile Contacts when available. This is sort of like your phone's voicemail service, but here you are in control of where the message is actually delivered (ideally a computer you control or trust).
+Very often, a peer is not online or is otherwise unreachable and therefore unable to receive a message (usually a (Thread)[https://github.com/textileio/go-textile/wiki/Threads] update message). In this failed state, the sender can send the message to the recipient's always-online Cafe(s), ensuring that the message is delivered when they come back online. In practice, this means that, when available, Cafe "inbox" addresses are attached to Textile peer [Contacts](https://github.com/textileio/go-textile/wiki/Contacts), which get published to the network. This is sort of like your phone's voicemail service, but here you're in control of where the message is actually delivered (ideally a computer you control or trust).
+
+## User Search Indexing
+
+Textile provides tooling for certain types of network-wide queries, like user search. Changes to a peer's public-facing [Contact](https://github.com/textileio/go-textile/wiki/Contacts) is indexed and made query-able by its Cafes. So, while you do not need to be registered with a Cafe in order to leverage these queries, doing so may increase your chances of being discovered by others, assuming you local peer is periodically offline.
 
 # Registering your node with a Cafe(s)
 
