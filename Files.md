@@ -38,7 +38,7 @@ Note that a files target is by default a directory of indexes (`0`, `1`, etc.). 
 
 Also, each link (`large`, `small`, etc.) will _always_ have the special `f` and `d` sub-links, which correspond to the (usually encrypted) file index and raw data.
 
-Below is a JSON representation of a possible single image corresponding to say, file `0` above.
+Below is a JSON representation of file indexes from a single image corresponding to say, file `0` above.
 
 ```
 {
