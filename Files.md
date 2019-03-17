@@ -32,11 +32,11 @@ File indexes are what most applications will interact with. They are the objects
 
 At this point, it should be clear that adding data to a thread results in a DAG defined by a schema. But how exactly is the data stored so as to be programmatically accessible to thread consumers? Let's take a closer look at the DAG produced by the builtin media schema...
 
-![A files DAG](https://s3.amazonaws.com/textile.public/files2.png)
+![A files DAG](https://s3.amazonaws.com/textile.public/files3.png)
 
 Note that a files target is by default a directory of indexes (`0`, `1`, etc.). This mean that you can add an entire folder of images (or whatever your data is) with a single update.
 
-Also, each link (`large`, `medium`, etc.) will _always_ have the special `f` and `d` sub-links, which correspond to the (usually encrypted) file index and raw data.
+Also, each link (`large`, `small`, etc.) will _always_ have the special `f` and `d` sub-links, which correspond to the (usually encrypted) file index and raw data.
 
 Below is a JSON representation of a possible single image corresponding to say, file `0` above.
 
