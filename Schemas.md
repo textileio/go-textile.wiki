@@ -5,24 +5,24 @@ Schemas describe how a File or image is processed as a series of 'steps'. Using 
 It is possible to specify highly complex file/object structures in this way, with dependencies between Schema Nodes (a Node describes a DAG node) and Links (a Link is a sub-node which can "use" input from other sub-nodes). The Textile Peer will automatically sort this 'graph' of dependencies (using [topological sorting](https://en.wikipedia.org/wiki/Topological_sorting)) and process the Mill steps in the correct order. Each Node or Link contains keys controlling whether its output (or child outputs) should be pinned, encrypted, and how it should be milled (Mill function and Options).
 
 ```
-type Node struct {
-    Name       string
-    Pin        bool
-    Plaintext  bool
-    Mill       string
-    Opts       map[string]string
-    JsonSchema map[string]interface{}
-    Links      map[string]*Link
+message Node {
+    string name                        = 1;
+    bool pin                           = 2;
+    bool plaintext                     = 3;
+    string mill                        = 4;
+    map<string, string> opts           = 5;
+    google.protobuf.Struct json_schema = 6;
+    map<string, Link> links            = 8;
 }
 ```
 ```
-type Link struct {
-    Use        string
-    Pin        bool
-    Plaintext  bool
-    Mill       string
-    Opts       map[string]string
-    JsonSchema map[string]interface{}
+message Link {
+    string use                         = 1;
+    bool pin                           = 2;
+    bool plaintext                     = 3;
+    string mill                        = 4;
+    map<string, string> opts           = 5;
+    google.protobuf.Struct json_schema = 6;
 }
 ```
 
