@@ -2,8 +2,6 @@ If you are interested in developing with Textile, you'll need to setup a Go deve
 
 First, you'll need [Go installed](https://golang.org/doc/install). Some of our developer tools assume you have a pretty recent version (we're currently on `go1.11`), so just be aware. While you're at it, make sure your Go environment variables are setup (they should be by default). You might need to set `GOROOT` and `GOPATH` and update your `PATH` to reflect where your go binary is installed. Here are [some good instructions](https://blog.learngoprogramming.com/what-are-goroot-and-gopath-1231b084723f) on getting this all setup.
 
-## Contributing
-
 #### Go get the source code
 
     $ go get github.com/textileio/go-textile
