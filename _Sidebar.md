@@ -7,8 +7,8 @@
 * [How does it work?](https://github.com/textileio/textile-go/wiki#how-does-it-work)
 * [Roadmap](https://github.com/textileio/textile-go/wiki#roadmap)
 * [[Getting Started|Getting-Started]]
-  * [[Development Setup|Development-Setup]]
   * [[Quick Start|Quick-Start]]
+  * [[Contributing|Contributing]]
 * Concepts
   * [[Wallet|Wallet]]
     * [[Accounts|Wallet#accounts]]
