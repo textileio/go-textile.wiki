@@ -8,6 +8,7 @@
 * [Roadmap](https://github.com/textileio/textile-go/wiki#roadmap)
 * [[Getting Started|Getting-Started]]
   * [[Contributing|Contributing]]
+* [[Docker|Docker]]
 * Concepts
   * [[Wallet|Wallet]]
     * [[Accounts|Wallet#accounts]]
