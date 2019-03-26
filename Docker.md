@@ -1,5 +1,3 @@
-## Docker
-
 See available tags [here](https://hub.docker.com/r/textile/go-textile/tags).
 
 #### Run a Textile node
