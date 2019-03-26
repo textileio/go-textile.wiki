@@ -34,8 +34,58 @@ Debian:
 
     $ make test
 
-#### Build and install
+## Building
 
-    $ make build && make install
+There are various things to build…
 
-Now you're ready to follow the rest of the [[Getting Started|Getting-Started]] guide, or more advanced topics!
+#### CLI/daemon
+
+    $ make build
+
+#### iOS Framework
+
+    $ go get golang.org/x/mobile/cmd/gomobile
+    $ gomobile init
+    $ make ios
+
+#### Android Framework
+
+    $ go get golang.org/x/mobile/cmd/gomobile
+    $ gomobile init
+    $ make android
+
+#### Docs
+
+    $ make docs
+
+#### Tray app
+
+The build is made by a vendored version of `go-astilectron-bundler`. Due to Go's painful package management, you'll want to delete any `go-astilectron`-related binaries and source code you have installed from `github.com/asticode` in your `$GOPATH`. Then you can install the vendored `go-astilectron-bundler`:
+
+```
+go install ./vendor/github.com/asticode/go-astilectron-bundler/astilectron-bundler
+```
+
+Change into the `tray` folder and build the app:
+
+```
+cd tray
+astilectron-bundler -v
+```
+
+Double-click the built app in `tray/output/{darwin,linux,windows}-amd64`, or run it directly:
+
+```
+go run *.go
+```
+
+You can also build the architecture-specific versions with:
+
+```
+astilectron-bundler -v -c bundler.{darwin,linux,windows}.json
+```
+
+##### Linux
+
+On Linux, you also have to `apt-get install libappindicator1 xclip libgconf-2-4` due to an issue with building Electron-based apps.
+
